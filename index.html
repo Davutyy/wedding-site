@@ -1,245 +1,312 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Wedding Invitation | Yuri &amp; Tomoro</title>
-  <!-- Google Fonts: Sans, Serif, Script ve Japonca Mincho -->
+  <meta
+    name="description"
+    content="結婚式へのご招待です。日時は2026年11月29日（いい肉の日）、10:00に受付、10:30に開始です。会場は桜通線「国際センター」駅近くのレストラン「recipe」です。"
+  />
+  <!-- Orijinal Sitedeki Birebir Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=La+Belle+Aurore&family=Noto+Serif+JP:wght@300;400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Italianno&family=Stack+Sans+Headline:wght@200;300;400&family=Stack+Sans+Notch:wght@300;400;500&family=Stack+Sans+Text:wght@300;400&family=Zen+Old+Mincho:wght@400;500&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Üst Navigasyon (v1.1) -->
-  <header class="site-header hero-anim anim-delay-1">
+  <!-- Üst Sabit Navigasyon (Masaüstü: 3000ms gecikme ile açılır) -->
+  <header class="site-header appear-item" data-delay="3000">
     <nav class="top-nav" aria-label="Primary Navigation">
-      <a href="#message" class="nav-link">
-        <span>MESSAGE</span>
-        <span class="nav-arrow" aria-hidden="true">&#8627;</span>
+      <a href="#message" class="nav-pill nav-pill--light">
+        <span class="nav-pill__text">MESSAGE</span>
+        <span class="nav-pill__arrow" aria-hidden="true">&#8627;</span>
       </a>
-      <a href="#schedule" class="nav-link">
-        <span>INFORMATION</span>
-        <span class="nav-arrow" aria-hidden="true">&#8627;</span>
+      <a href="#information" class="nav-pill nav-pill--light">
+        <span class="nav-pill__text">INFORMATION</span>
+        <span class="nav-pill__arrow" aria-hidden="true">&#8627;</span>
       </a>
-      <a href="#reply" class="nav-btn">
-        <span>YOUR REPLY</span>
-        <span class="nav-arrow" aria-hidden="true">&#8627;</span>
+      <a href="#reply" class="nav-pill nav-pill--dark">
+        <span class="nav-pill__text">YOUR REPLY</span>
+        <span class="nav-pill__arrow" aria-hidden="true">&#8627;</span>
       </a>
     </nav>
   </header>
 
+  <!-- Mobil Menü Tetikleyici (<= 540px) -->
+  <div class="mobile-header">
+    <span class="mobile-menu-label">MENU</span>
+    <button type="button" class="mobile-menu-btn" id="open-mobile-menu" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <!-- Mobil Tam Ekran Menü Modalı -->
+  <div class="mobile-modal" id="mobile-modal" aria-hidden="true">
+    <div class="mobile-modal__top">
+      <span class="mobile-menu-label">CLOSE</span>
+      <button type="button" class="mobile-menu-btn is-close" id="close-mobile-menu" aria-label="Close menu">
+        <span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-modal__content">
+      <div class="mobile-modal__photo">
+        <img
+          src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80"
+          alt="Yuri & Tomoro"
+        />
+      </div>
+      <nav class="mobile-modal__nav">
+        <a href="#message" class="nav-pill nav-pill--light mobile-nav-link">
+          <span>MESSAGE</span><span aria-hidden="true">&#8627;</span>
+        </a>
+        <a href="#information" class="nav-pill nav-pill--light mobile-nav-link">
+          <span>INFORMATION</span><span aria-hidden="true">&#8627;</span>
+        </a>
+        <a href="#reply" class="nav-pill nav-pill--dark mobile-nav-link">
+          <span>YOUR REPLY</span><span aria-hidden="true">&#8627;</span>
+        </a>
+      </nav>
+    </div>
+  </div>
+
   <main>
-    <!-- v1.1: Hero ve Karşılama Bölümü -->
+    <!-- =========================================
+         1. HERO SECTION (Birebir Saniye & Düzen)
+         ========================================= -->
     <section class="hero" id="top">
-      <div class="hero-grid">
-        <div class="hero-main-col">
-          <div class="hero-header-row">
-            <div class="hero-title-block hero-anim anim-delay-1">
-              <h1 class="hero-title">
-                Wedding<br />Invitation
-              </h1>
-              <div class="hero-couple-names">
-                <p>Yuri Kunimatsu &amp; Tomoro Sugawara</p>
-                <p>Wedding Ceremony</p>
+      <div class="hero-inner">
+        <!-- Üst Satır: Sol Başlık + Orta Tarih + Sağ İkili Kolaj -->
+        <div class="hero-top-row">
+          <div class="hero-left-col">
+            <div class="hero-title-wrap">
+              <div class="overflow-clip">
+                <h1 class="hero-title-line1 appear-item anim-up-60" data-delay="400">Wedding</h1>
+              </div>
+              <div class="overflow-clip hero-title-line2-wrap">
+                <p class="hero-title-line2 appear-item anim-up-60" data-delay="400">Invitation</p>
               </div>
             </div>
 
-            <div class="hero-info-block hero-anim anim-delay-2">
-              <div class="hero-date-line">
-                <span class="date-num">2026.11.29</span>
-                <span class="date-day">(Sun)</span>
+            <div class="hero-meta-row">
+              <div class="hero-names-box">
+                <p class="hero-names appear-item anim-fade" data-delay="400">
+                  Yuri Kunimatsu &amp; Tomoro Sugawara<br />
+                  Wedding Ceremony
+                </p>
               </div>
-              <div class="hero-divider"></div>
-              <p class="hero-theme-note">"Ii-fuku-nohi" &amp; "Ii-niku-nohi"</p>
-              <div class="hero-divider"></div>
-              <div class="hero-venue-line">
-                <a href="#place" class="venue-handle">@recipe</a>
-                <span class="venue-desc">mixture<br />restaurant</span>
+
+              <div class="hero-info-col">
+                <div class="hero-date-row">
+                  <p class="hero-date-num appear-item anim-up-30" data-delay="800">2026.11.29</p>
+                  <p class="hero-date-day appear-item anim-up-40" data-delay="800">(Sun)</p>
+                </div>
+
+                <div class="hero-theme-strip appear-item anim-fade" data-delay="800">
+                  <div class="hairline"></div>
+                  <p class="hero-theme-text">“ii-fuku-nohi” &amp; “ii-niku-nohi”</p>
+                  <div class="hairline"></div>
+                </div>
+
+                <div class="hero-venue-row">
+                  <a href="#information" class="hero-venue-link appear-item anim-up-20" data-delay="800">@recipe</a>
+                  <p class="hero-venue-sub appear-item anim-up-30" data-delay="800">
+                    mixture<br />restaurant
+                  </p>
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="hero-photo-row hero-anim anim-delay-3">
-            <div class="hero-main-photo-wrapper">
-              <svg
-                class="hero-curve-mask"
-                viewBox="0 0 1000 220"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <path d="M0,0 L1000,0 L1000,205 Q420,195 0,0 Z" fill="#f7f7f6" />
-              </svg>
+          <!-- Sağ İkili Fotoğraf Kolajı -->
+          <div class="hero-right-collage">
+            <div class="collage-main appear-item anim-fade" data-delay="1800">
               <img
-                src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1400&q=80"
-                alt="Couple standing on architectural steps"
-                class="hero-main-photo"
+                src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80"
+                alt="Yuri & Tomoro Portrait"
               />
             </div>
-
-            <div class="hero-vertical-label" aria-hidden="true">
-              <span class="v-line"></span>
-              <span class="v-text">Ceremony Theme</span>
-              <span class="v-line"></span>
+            <div class="collage-sub appear-item anim-fade" data-delay="2000">
+              <img
+                src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=450&q=80"
+                alt="Yuri & Tomoro Detail"
+              />
             </div>
           </div>
         </div>
 
-        <aside class="hero-side-col">
-          <div class="hero-collage hero-anim anim-delay-4">
-            <div class="collage-main">
-              <img
-                src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80"
-                alt="Couple portrait"
-              />
-            </div>
-            <div class="collage-sub">
-              <img
-                src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=400&q=80"
-                alt="Couple holding hands"
-              />
-            </div>
+        <!-- Alt Satır: Kavisli Ana Fotoğraf + Dikey Ceremony Theme + Sağ Alt Share The Fuku -->
+        <div class="hero-bottom-row">
+          <div class="hero-main-photo-wrap appear-item anim-fade" data-delay="2200">
+            <svg
+              class="hero-curve-mask"
+              viewBox="0 0 1000 220"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path d="M0,0 L1000,0 L1000,205 Q420,195 0,0 Z" fill="#f7f7f7" />
+            </svg>
+            <img
+              src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1600&q=80"
+              alt="Couple standing on architectural steps"
+              class="hero-main-photo"
+            />
           </div>
 
-          <div class="hero-fuku-block hero-anim anim-delay-5">
-            <div class="fuku-heading">
+          <div class="hero-vertical-tag appear-item anim-fade" data-delay="2200" aria-hidden="true">
+            <span class="v-dash"></span>
+            <span class="v-label">Ceremony Theme</span>
+            <span class="v-dash"></span>
+          </div>
+
+          <div class="hero-fuku-badge appear-item anim-up-30" data-delay="1200">
+            <div class="fuku-logo">
               <span class="fuku-sans">Share</span>
               <span class="fuku-sans">The</span>
               <span class="fuku-script">Fuku</span>
             </div>
-            <ul class="fuku-list">
-              <li>Good clothes</li>
-              <li>Good meats</li>
-              <li>Good Fortunes</li>
-            </ul>
+            <p class="fuku-sub">
+              Good clothes<br />
+              Good meats<br />
+              Good Fortunes
+            </p>
           </div>
-        </aside>
+        </div>
       </div>
     </section>
 
-    <!-- v1.2: Message for you (Birebir Mimari Düzen + Sağa Kayma Animasyonu) -->
+    <!-- =========================================
+         2. MESSAGE FOR YOU (Harf Harf + Mimari Katlama)
+         ========================================= -->
     <section class="message-section" id="message">
-      <div class="message-arch-grid">
-        <!-- Sol Sütun: Başlık + İngilizce Metin -->
+      <div class="message-grid">
+        <!-- Sol Sütun -->
         <div class="message-left-col">
-          <div class="message-title-area reveal-right">
-            <h2 class="msg-heading-sans">Message</h2>
-            <span class="msg-heading-italic">for you</span>
+          <div class="message-heading-box">
+            <div class="msg-letters-sans" aria-label="Message">
+              <span class="appear-item anim-up-30" data-delay="0">M</span>
+              <span class="appear-item anim-up-30" data-delay="100">e</span>
+              <span class="appear-item anim-up-30" data-delay="200">s</span>
+              <span class="appear-item anim-up-30" data-delay="300">s</span>
+              <span class="appear-item anim-up-30" data-delay="400">a</span>
+              <span class="appear-item anim-up-30" data-delay="500">g</span>
+              <span class="appear-item anim-up-30" data-delay="600">e</span>
+            </div>
+            <div class="msg-letters-script" aria-label="for you">
+              <span class="appear-item anim-diag" data-delay="400">f</span>
+              <span class="appear-item anim-diag" data-delay="500">o</span>
+              <span class="appear-item anim-diag" data-delay="600">r</span>
+              <span class="appear-item anim-diag" data-delay="700">&nbsp;</span>
+              <span class="appear-item anim-diag" data-delay="800">y</span>
+              <span class="appear-item anim-diag" data-delay="900">o</span>
+              <span class="appear-item anim-diag" data-delay="1000">u</span>
+            </div>
           </div>
 
-          <div class="message-en-box reveal-right reveal-delay-1">
-            <p>
-              We hope this message finds you well. We are delighted to share
-              that we are getting married.
-            </p>
-            <p>
-              We wished to exchange our vows in the presence of those who have
-              guided and supported us &mdash; and who we hope will continue to
-              do so for years to come. With that wish in mind, we have chosen to
-              hold a civil ceremony, with our guests as our witnesses.
-            </p>
-            <p>
-              Following the ceremony, we would be honored to have you join us
-              for a small celebration. We know you are busy, and we are grateful
-              for your time. It would mean a great deal to us if you could be
-              there.
+          <div class="message-en-wrap">
+            <p class="message-en-text">
+              We hope this message finds you well. We are delighted to share that we are getting married.<br /><br />
+              We wished to exchange our vows in the presence of those who have guided and supported us — and who we hope will continue to do so for years to come. With that wish in mind, we have chosen to hold a civil ceremony, with our guests as our witnesses.<br /><br />
+              Following the ceremony, we would be honored to have you join us for a small celebration. We know you are busy, and we are grateful for your time. It would mean a great deal to us if you could be there.
             </p>
           </div>
         </div>
 
-        <!-- Orta 3D Eğimli Mimari Duvar Gölgesi -->
-        <div class="message-fold-wall" aria-hidden="true"></div>
+        <!-- Orta 3D Eğimli Gölge Duvarı (50px -> 180px genişler) -->
+        <div class="message-fold-wall appear-item anim-wall" data-delay="0" aria-hidden="true"></div>
 
-        <!-- Sağ Sütun: Beyaz Japonca Davet Mektubu -->
-        <div class="message-jp-card reveal-right reveal-delay-2">
-          <div class="jp-letter-inner">
-            <p class="jp-salutation">謹啓</p>
-
-            <p class="jp-paragraph">
-              お健やかにお過ごしのこととお慶び申し上げます<br />
-              この度 私たちは結婚式を挙げることになりました
-            </p>
-
-            <p class="jp-paragraph">
-              これからも末永くご指導賜ります皆様の前で<br />
-              ふたりの誓いをたてることが私たちにふさわしい形と思い<br />
-              人前結婚式を行いたいと思います<br />
-              どうぞ私たちの思いをご理解いただき<br />
-              証人としてご列席賜りますようお願い申し上げます
-            </p>
-
-            <p class="jp-paragraph">
-              当日は挙式と併せ心ばかりの宴の席をご用意しています<br />
-              ご多用中 大変恐縮ではございますが<br />
-              ぜひご出席いただけますと幸いです
-            </p>
-
+        <!-- Sağ Japonca Mektup -->
+        <div class="message-jp-panel">
+          <div class="message-jp-inner">
+            <p class="jp-title">謹啓</p>
+            <div class="jp-body">
+              <p>
+                お健やかにお過ごしのこととお慶び申し上げます<br />
+                この度 私たちは結婚式を挙げることになりました
+              </p>
+              <p>
+                これからも末永くご指導賜ります皆様の前で<br />
+                ふたりの誓いをたてることが私たちにふさわしい形と思い<br />
+                人前結婚式を行いたいと思います<br />
+                どうぞ私たちの思いをご理解いただき<br />
+                証人としてご列席賜りますようお願い申し上げます
+              </p>
+              <p>
+                当日は挙式と併せ心ばかりの宴の席をご用意しています<br />
+                ご多用中 大変恐縮ではございますが<br />
+                ぜひご出席いただけますと幸いです
+              </p>
+            </div>
             <p class="jp-closing">謹白</p>
           </div>
         </div>
       </div>
 
       <!-- Ortalanmış Geniş Çift Fotoğrafı -->
-      <div class="message-photo-wrapper">
+      <div class="message-wide-photo">
         <img
-          src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=80"
-          alt="Couple standing together in architectural archway"
-          class="message-photo"
+          src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1600&q=80"
+          alt="Yuri and Tomoro in architectural archway"
         />
       </div>
-    </section>
 
-    <!-- v0.4: Share the Fuku -->
-    <section class="share-section" id="share">
-      <div class="share-container">
+      <!-- 3. SHARE THE FUKU (Dress Code / Konsept Bölümü) -->
+      <div class="share-block">
         <div class="share-left">
-          <h2 class="share-title">
-            Share<br />
-            The<br />
-            <span class="share-title-script">Fuku</span>
-          </h2>
-          <p class="share-subcaption">
+          <div class="fuku-logo fuku-logo--lg appear-item anim-up-60" data-delay="0">
+            <span class="fuku-sans">Share</span>
+            <span class="fuku-sans">The</span>
+            <span class="fuku-script">Fuku</span>
+          </div>
+          <p class="share-en-caption appear-item anim-fade" data-delay="600">
             Good clothes<br />
             Good meats<br />
             Good Fortunes
           </p>
         </div>
 
-        <div class="share-feature-box">
-          <div class="share-art-wrapper">
+        <div class="share-right">
+          <div class="share-art-strip">
             <img
               src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=600&q=80"
-              alt="Autumn botanical artwork"
-              class="share-art-img"
+              alt="Green, orange, beige concept art"
             />
           </div>
-
-          <div class="share-content">
-            <h3 class="share-lead">
-              A quiet afternoon to gather,<br />
-              laugh, and share the same moment.
-            </h3>
-            <p class="share-text">
-              Rather than a formal ceremony, we imagined a relaxed autumn
-              gathering where everyone can feel at home. Good music, seasonal
-              dishes, and unhurried conversations are at the heart of the day.
-            </p>
-            <p class="share-text">
-              Please feel free to dress comfortably and enjoy the afternoon at
-              your own pace. Sharing this time with you is the greatest gift we
-              could ask for.
-            </p>
+          <div class="share-text-panel">
+            <h2 class="share-jp-lead">
+              グリーン・オレンジ・ベージュいずれかの<br />
+              アイテムを身につけてきてくださると幸いです
+            </h2>
+            <div class="share-jp-body">
+              <p>
+                挙式日が11月29日ということもあり<br />
+                いい福 いい肉 を いい服 でみなさまと楽しめる日となればと思っております<br />
+                ゲストのみなさまにはぜひ会場をテーマとした<br />
+                上記いずれかの色のアイテムを身につけていただければ幸いです
+              </p>
+              <p>
+                ファッションアイテムが難しければハンカチなどの小物でも問題ございません<br />
+                色を素敵に取り入れてくださった方にはいいことがあるかもしれません
+              </p>
+            </div>
+            <a href="#information" class="share-note-link">
+              <span>※</span>
+              <span>会場のイメージについては<u>インフォメーション</u>をご確認ください</span>
+            </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- v0.5: Bride and Groom -->
+    <!-- =========================================
+         4. BRIDE AND GROOM (Marquee + Canvas 3D Gölge)
+         ========================================= -->
     <section class="profile-section" id="profile">
-      <div class="profile-marquee" aria-hidden="true">
+      <!-- Sürekli Kayan Başlık -->
+      <div class="marquee-wrap" aria-hidden="true">
         <div class="marquee-track">
           <span>Bride and Groom</span>
           <span>Bride and Groom</span>
@@ -248,351 +315,491 @@
         </div>
       </div>
 
-      <div class="profile-container">
-        <article class="profile-row profile-bride">
-          <div class="profile-collage collage-bride">
-            <div class="collage-beam beam-left" aria-hidden="true"></div>
-            <div class="collage-item item-tall-tl">
+      <div class="profile-list">
+        <!-- YURI (BRIDE) -->
+        <article class="profile-row">
+          <div class="shadow-collage" id="yuri-shadow-section">
+            <div class="shadow-collage__row shadow-collage__row--top">
               <img
-                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80"
-                alt="Bride standing portrait"
+                id="yuri-photo-1"
+                class="sc-img sc-portrait"
+                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80"
+                alt="Yuri Portrait"
+              />
+              <img
+                id="yuri-photo-2"
+                class="sc-img sc-landscape"
+                src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80"
+                alt="Yuri Detail"
               />
             </div>
-            <div class="collage-item item-wide-tr">
+            <div class="shadow-collage__row shadow-collage__row--bottom">
               <img
-                src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=500&q=80"
-                alt="Autumn floral detail"
+                id="yuri-photo-3"
+                class="sc-img sc-wide"
+                src="https://images.unsplash.com/photo-1464820453369-31d2c0b651af?auto=format&fit=crop&w=600&q=80"
+                alt="Yuri Floral"
               />
-            </div>
-            <div class="collage-item item-wide-bl">
               <img
-                src="https://images.unsplash.com/photo-1464820453369-31d2c0b651af?auto=format&fit=crop&w=500&q=80"
-                alt="Warm botanical blossoms"
-              />
-            </div>
-            <div class="collage-item item-square-br">
-              <img
-                src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=500&q=80"
-                alt="Bride seated portrait"
+                id="yuri-photo-4"
+                class="sc-img sc-square"
+                src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80"
+                alt="Yuri Seated"
               />
             </div>
           </div>
 
-          <div class="profile-info">
-            <div class="profile-name-row">
-              <h3 class="profile-name">Yuri</h3>
-              <span class="profile-role">BRIDE</span>
+          <div class="profile-bio-col">
+            <div class="profile-name-header">
+              <div class="profile-script-name" aria-label="Yuri">
+                <span class="appear-item anim-diag" data-delay="0">Y</span>
+                <span class="appear-item anim-diag" data-delay="100">u</span>
+                <span class="appear-item anim-diag" data-delay="200">r</span>
+                <span class="appear-item anim-diag" data-delay="300">i</span>
+              </div>
+              <span class="profile-kanji appear-item anim-fade" data-delay="800">佑吏</span>
             </div>
-            <p class="profile-bio">
-              Born in Kyoto and working as a floral stylist. Loves morning
-              pour-over coffee, quiet museums, and long walks through autumn
-              gardens. Always looking forward to welcoming friends around a warm
-              dinner table.
+            <p class="profile-jp-bio">
+              1996年生まれ<br />
+              愛知県日進市出身<br />
+              株式会社スペースに新卒入社<br />
+              以降約7年間 名古屋市をはじめとする<br />
+              数々の建築・内装設計に携わる<br /><br />
+              服 スカーフ 写真 建築が好き
             </p>
-            <p class="profile-meta">Favorite: Seasonal flowers &amp; film photography</p>
           </div>
         </article>
 
-        <article class="profile-row profile-groom">
-          <div class="profile-info">
-            <div class="profile-name-row">
-              <h3 class="profile-name">Tomoro</h3>
-              <span class="profile-role">GROOM</span>
+        <!-- TOMORO (GROOM) -->
+        <article class="profile-row profile-row--reverse">
+          <div class="shadow-collage" id="tomoro-shadow-section">
+            <div class="shadow-collage__row shadow-collage__row--top">
+              <img
+                id="tomoro-photo-1"
+                class="sc-img sc-landscape"
+                src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=600&q=80"
+                alt="Tomoro Green Texture"
+              />
+              <img
+                id="tomoro-photo-2"
+                class="sc-img sc-portrait"
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80"
+                alt="Tomoro Portrait"
+              />
             </div>
-            <p class="profile-bio">
-              Born in Tokyo and working as an architectural designer. Enjoys
-              minimalist spaces, weekend cycling along the river, and exploring
-              small neighborhood bakeries. Grateful for every moment shared with
-              family and friends.
-            </p>
-            <p class="profile-meta">Favorite: Architecture, jazz &amp; espresso</p>
+            <div class="shadow-collage__row shadow-collage__row--bottom">
+              <img
+                id="tomoro-photo-3"
+                class="sc-img sc-square"
+                src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80"
+                alt="Tomoro Close-up"
+              />
+              <img
+                id="tomoro-photo-4"
+                class="sc-img sc-wide"
+                src="https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=600&q=80"
+                alt="Tomoro Landscape"
+              />
+            </div>
           </div>
 
-          <div class="profile-collage collage-groom">
-            <div class="collage-beam beam-right" aria-hidden="true"></div>
-            <div class="collage-item item-wide-tl">
-              <img
-                src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=500&q=80"
-                alt="Green forest foliage texture"
-              />
+          <div class="profile-bio-col">
+            <div class="profile-name-header">
+              <div class="profile-script-name" aria-label="Tomoro">
+                <span class="appear-item anim-diag" data-delay="0">T</span>
+                <span class="appear-item anim-diag" data-delay="100">o</span>
+                <span class="appear-item anim-diag" data-delay="200">m</span>
+                <span class="appear-item anim-diag" data-delay="300">o</span>
+                <span class="appear-item anim-diag" data-delay="400">r</span>
+                <span class="appear-item anim-diag" data-delay="500">o</span>
+              </div>
+              <span class="profile-kanji appear-item anim-fade" data-delay="1000">知郎</span>
             </div>
-            <div class="collage-item item-tall-tr">
-              <img
-                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80"
-                alt="Groom standing portrait"
-              />
-            </div>
-            <div class="collage-item item-square-bl">
-              <img
-                src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&q=80"
-                alt="Groom close-up portrait"
-              />
-            </div>
-            <div class="collage-item item-wide-br">
-              <img
-                src="https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=500&q=80"
-                alt="Peaceful green landscape"
-              />
-            </div>
+            <p class="profile-jp-bio">
+              1992年生まれ<br />
+              愛知県豊川市出身<br />
+              グラフィックデザイン事務所<br />
+              Web制作会社 株式会社オンカを経て<br />
+              11月に転職予定<br /><br />
+              デザイン ラジオ 写真 建築が好き
+            </p>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- v0.6: Schedule & Place -->
-    <section class="dark-info-section" id="schedule">
-      <div class="dark-info-card">
-        <div class="dark-dots-row" aria-hidden="true">
-          <span></span><span></span><span></span><span></span><span></span>
+    <!-- =========================================
+         5. INFORMATION: SCHEDULE & PLACE (Koyu Kart)
+         ========================================= -->
+    <section class="info-section" id="information">
+      <div class="info-dark-card">
+        <!-- Üst 6 Kare Nokta -->
+        <div class="dark-squares" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
 
-        <div class="schedule-block">
-          <h2 class="dark-heading">Schedule</h2>
+        <!-- Schedule -->
+        <div class="info-inner">
+          <h2 class="info-heading">Schedule</h2>
 
-          <div class="schedule-list">
-            <div class="schedule-item">
-              <span class="schedule-label">Date</span>
-              <span class="schedule-value schedule-date">
-                2026.11.29 <small>SUN</small>
-              </span>
+          <div class="schedule-rows">
+            <div class="schedule-row">
+              <div class="schedule-key">
+                <span class="key-en">Day</span>
+                <span class="key-jp">日程</span>
+              </div>
+              <div class="schedule-val schedule-val--lg">
+                2026.11.29 <span class="val-day">(Sun)</span>
+              </div>
             </div>
-            <div class="schedule-item">
-              <span class="schedule-label">Reception</span>
-              <span class="schedule-value">14:00</span>
+
+            <div class="schedule-row">
+              <div class="schedule-key">
+                <span class="key-en">Reception</span>
+                <span class="key-jp">受付</span>
+              </div>
+              <div class="schedule-val">10:00-</div>
             </div>
-            <div class="schedule-item">
-              <span class="schedule-label">Ceremony</span>
-              <span class="schedule-value">14:30</span>
+
+            <div class="schedule-row">
+              <div class="schedule-key">
+                <span class="key-en">Opening</span>
+                <span class="key-jp">開始</span>
+              </div>
+              <div class="schedule-val">10:30-</div>
             </div>
           </div>
         </div>
 
-        <div class="place-block" id="place">
-          <div class="place-header">
-            <h2 class="dark-heading">Place</h2>
-            <span class="place-sub">@recipe mixture restaurant</span>
-          </div>
+        <!-- Orta 6 Kare Nokta -->
+        <div class="dark-squares" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
 
-          <div class="place-gallery">
-            <div class="place-photo">
-              <img
-                src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80"
-                alt="Warm wooden ceremony hall"
-              />
-            </div>
-            <div class="place-photo place-photo-wide">
-              <img
-                src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80"
-                alt="Reception dining hall interior"
-              />
-            </div>
-          </div>
-
-          <div class="place-details">
-            <div class="place-detail-row">
-              <span class="detail-label">Address</span>
-              <span class="detail-value">
-                5-7-21 Minami-Aoyama, Minato-ku, Tokyo 107-0062
-              </span>
-            </div>
-            <div class="place-detail-row">
-              <span class="detail-label">Phone</span>
-              <span class="detail-value">03-1234-5678</span>
-            </div>
-            <div class="place-detail-row">
-              <span class="detail-label">Access</span>
-              <span class="detail-value">
-                5 minutes walk from Omotesando Station (Exit B1)<br />
-                Ginza, Chiyoda, and Hanzomon Lines
-              </span>
-            </div>
-          </div>
-
-          <div class="place-map-row">
+        <!-- Place -->
+        <div class="info-inner">
+          <div class="place-title-row">
+            <h2 class="info-heading">Place</h2>
             <a
-              href="https://maps.google.com/?q=Minami-Aoyama+Tokyo"
+              href="https://maps.app.goo.gl/m2C7k4x2cVEtihQbA"
               target="_blank"
               rel="noopener noreferrer"
-              class="map-link"
+              class="slide-link slide-link--lg"
             >
-              <span>Google Map</span>
-              <span aria-hidden="true">&rarr;</span>
+              <span class="slide-link__mask">
+                <span class="slide-link__text">@recipe</span>
+                <span class="slide-link__text">@recipe</span>
+              </span>
+              <span class="slide-link__arrow" aria-hidden="true">&#8599;</span>
             </a>
           </div>
         </div>
 
-        <div class="dark-dots-row dark-dots-bottom" aria-hidden="true">
-          <span></span><span></span><span></span><span></span><span></span>
+        <!-- Yatay Kayan Mekan Fotoğrafları (Marquee) -->
+        <div class="venue-marquee">
+          <div class="venue-marquee__track">
+            <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=80" alt="Venue 1" />
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80" alt="Venue 2" />
+            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80" alt="Venue 3" />
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=80" alt="Venue 4" />
+            <!-- Kesintisiz döngü için kopya -->
+            <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=80" alt="" aria-hidden="true" />
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80" alt="" aria-hidden="true" />
+            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80" alt="" aria-hidden="true" />
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=80" alt="" aria-hidden="true" />
+          </div>
+        </div>
+
+        <!-- Adres / Tel / Access -->
+        <div class="info-inner">
+          <div class="place-details">
+            <div class="place-row">
+              <div class="schedule-key">
+                <span class="key-en">Address</span>
+                <span class="key-jp">所在地</span>
+              </div>
+              <a
+                href="https://maps.app.goo.gl/L1M5scrquu7q4WrN8"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="place-val"
+              >
+                愛知県名古屋市中村区名駅3丁目19-14 第2名古屋三交ビル1F
+              </a>
+            </div>
+
+            <div class="place-row">
+              <div class="schedule-key">
+                <span class="key-en">Tel</span>
+                <span class="key-jp">電話番号</span>
+              </div>
+              <a href="tel:0527564357" class="place-val place-val--tel">052-756-4357</a>
+            </div>
+
+            <div class="place-row place-row--top">
+              <div class="schedule-key">
+                <span class="key-en">Access</span>
+                <span class="key-jp">アクセス</span>
+              </div>
+              <ul class="access-list">
+                <li>各線「名古屋」駅から徒歩 7分</li>
+                <li>地下鉄桜通線「国際センター」駅から徒歩 3分</li>
+                <li>ユニモール地下街「U10」出口から徒歩 2分</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="place-map-footer">
+            <a
+              href="https://maps.app.goo.gl/m2C7k4x2cVEtihQbA"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="slide-link slide-link--sm"
+            >
+              <span class="slide-link__mask">
+                <span class="slide-link__text">Google Maps</span>
+                <span class="slide-link__text">Google Maps</span>
+              </span>
+              <span class="slide-link__arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Alt 6 Kare Nokta -->
+        <div class="dark-squares" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
       </div>
     </section>
 
-    <!-- v1.0: Kavisli Geçiş Fotoğrafı -->
-    <div class="reply-banner">
-      <img
-        src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1600&q=80"
-        alt="Couple standing against minimalist architectural wall"
-        class="reply-banner-img"
-      />
-      <svg
-        class="reply-curve-mask"
-        viewBox="0 0 1440 160"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <path d="M0,20 Q680,10 1440,150 L1440,160 L0,160 Z" fill="#f7f7f6" />
-      </svg>
-    </div>
-
-    <!-- v1.0: Reply (RSVP Katılım Formu) -->
+    <!-- =========================================
+         6. YOUR REPLY (Kavisli Banner + Sticky Form)
+         ========================================= -->
     <section class="reply-section" id="reply">
-      <div class="reply-container">
+      <div class="reply-banner">
+        <img
+          src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1600&q=80"
+          alt="Yuri and Tomoro"
+          class="reply-banner__img"
+        />
+        <svg class="reply-curve" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,20 Q680,10 1440,150 L1440,160 L0,160 Z" fill="#f7f7f7" />
+        </svg>
+      </div>
+
+      <form id="rsvp-form" class="reply-form" novalidate>
+        <!-- Başlık -->
         <div class="reply-header">
-          <h2 class="reply-title">Reply</h2>
-          <p class="reply-subtitle">RSVP / ATTENDANCE</p>
-          <p class="reply-lead">
-            Kindly reply by <strong>October 29, 2026</strong> so we can prepare
-            a warm seat for you.
-          </p>
+          <div class="reply-title-line">
+            <div class="reply-script" aria-label="Your">
+              <span class="appear-item anim-diag" data-delay="0">Y</span>
+              <span class="appear-item anim-diag" data-delay="100">o</span>
+              <span class="appear-item anim-diag" data-delay="200">u</span>
+              <span class="appear-item anim-diag" data-delay="300">r</span>
+            </div>
+            <div class="reply-sans" aria-label="Reply">
+              <span class="appear-item anim-up-40" data-delay="400">R</span>
+              <span class="appear-item anim-up-40" data-delay="500">e</span>
+              <span class="appear-item anim-up-40" data-delay="600">p</span>
+              <span class="appear-item anim-up-40" data-delay="700">l</span>
+              <span class="appear-item anim-up-40" data-delay="800">y</span>
+            </div>
+          </div>
+          <p class="reply-jp-sub appear-item anim-fade" data-delay="600">お返事はこちらから</p>
+          <p class="reply-deadline">恐れ入りますが 10月4日（日）までに出席の可否をおしらせください</p>
         </div>
 
-        <form id="rsvp-form" class="rsvp-form" novalidate>
-          <div class="form-group-block">
-            <h3 class="form-block-title">Attendance</h3>
-            <div class="form-row">
-              <span class="form-label">Status <span class="req">*</span></span>
-              <div class="choice-group">
-                <label class="choice-pill">
-                  <input type="radio" name="attendance" value="Attend" checked />
-                  <span>Joyfully Attend</span>
-                </label>
-                <label class="choice-pill">
-                  <input type="radio" name="attendance" value="Decline" />
-                  <span>Regretfully Decline</span>
-                </label>
-              </div>
-            </div>
-            <div class="form-row">
-              <span class="form-label">Events</span>
-              <div class="choice-group">
-                <label class="choice-pill">
-                  <input type="checkbox" name="events" value="Ceremony" checked />
-                  <span>Ceremony (14:30)</span>
-                </label>
-                <label class="choice-pill">
-                  <input type="checkbox" name="events" value="Reception" checked />
-                  <span>Reception Party</span>
-                </label>
-              </div>
+        <!-- 01 Reply (Sticky Başlık) -->
+        <div class="sticky-step sticky-step--1">
+          <div class="hairline"></div>
+          <p class="step-label">01 Reply</p>
+        </div>
+
+        <div class="form-section-body">
+          <div class="f-row">
+            <div class="f-label"><span class="req">（必須）</span><span>出席の可否</span></div>
+            <div class="f-control radio-cards">
+              <label class="radio-card"><input type="radio" name="attendance" value="ご出席" required /><span>ご出席</span></label>
+              <label class="radio-card"><input type="radio" name="attendance" value="ご欠席" required /><span>ご欠席</span></label>
+              <label class="radio-card"><input type="radio" name="attendance" value="保留" required /><span>保留</span></label>
             </div>
           </div>
 
-          <div class="form-group-block">
-            <h3 class="form-block-title">Dietary &amp; Notes</h3>
-            <div class="form-row">
-              <label for="allergies" class="form-label">Food Allergies</label>
-              <div class="input-col">
-                <textarea
-                  id="allergies"
-                  name="allergies"
-                  rows="3"
-                  class="form-textarea"
-                  placeholder="Please let us know if you have any food allergies or dietary restrictions."
-                ></textarea>
-                <span class="field-hint">Leave blank if none.</span>
-              </div>
+          <div class="f-row">
+            <div class="f-label"><span class="req">（必須）</span><span>招待元の選択</span></div>
+            <div class="f-control radio-cards">
+              <label class="radio-card"><input type="radio" name="inviter" value="佑吏（新婦）" required /><span>佑吏（新婦）</span></label>
+              <label class="radio-card"><input type="radio" name="inviter" value="知郎（新郎）" required /><span>知郎（新郎）</span></label>
             </div>
-            <div class="form-row">
-              <span class="form-label">Transportation</span>
-              <div class="choice-group">
-                <label class="choice-pill">
-                  <input type="radio" name="transport" value="Train" checked />
-                  <span>Public Transit</span>
-                </label>
-                <label class="choice-pill">
-                  <input type="radio" name="transport" value="Car" />
-                  <span>By Car (Parking needed)</span>
-                </label>
-              </div>
+          </div>
+        </div>
+
+        <!-- 02 Memory (Sticky Başlık) -->
+        <div class="sticky-step sticky-step--2">
+          <div class="hairline"></div>
+          <p class="step-label">02 Memory</p>
+        </div>
+
+        <div class="form-section-body form-section-body--indent1">
+          <div class="f-row f-row--top">
+            <label for="f-message" class="f-label"><span class="opt">（任意）</span><span>メッセージ</span></label>
+            <div class="f-control f-stack">
+              <textarea id="f-message" name="message" class="f-textarea" placeholder=" "></textarea>
+              <p class="f-note">※ 当日のコンテンツに使用する可能性があります</p>
             </div>
           </div>
 
-          <div class="form-group-block">
-            <h3 class="form-block-title">Guest Information</h3>
-            <div class="form-row">
-              <label for="last-name" class="form-label">Name <span class="req">*</span></label>
-              <div class="input-split">
-                <input type="text" id="last-name" name="lastName" class="form-input" placeholder="Last Name" required />
-                <input type="text" id="first-name" name="firstName" class="form-input" placeholder="First Name" required />
-              </div>
+          <div class="f-row f-row--top">
+            <span class="f-label"><span class="opt">（任意）</span><span>思い出の写真</span></span>
+            <div class="f-control f-stack">
+              <label class="f-file" id="file-label">
+                <input type="file" name="photo" id="f-photo" accept="image/*" />
+                <span id="file-label-text">ファイルを選択</span>
+              </label>
+              <p class="f-note">※ 当日のコンテンツに使用する可能性があります</p>
             </div>
-            <div class="form-row">
-              <label for="kana-last" class="form-label">Reading / Phonetic</label>
-              <div class="input-split">
-                <input type="text" id="kana-last" name="kanaLast" class="form-input" placeholder="Last (Optional)" />
-                <input type="text" id="kana-first" name="kanaFirst" class="form-input" placeholder="First (Optional)" />
-              </div>
-            </div>
-            <div class="form-row">
-              <label for="email" class="form-label">Email <span class="req">*</span></label>
-              <input type="email" id="email" name="email" class="form-input" placeholder="example@email.com" required />
-            </div>
-            <div class="form-row">
-              <span class="form-label">Guest Side</span>
-              <div class="segment-group">
-                <label class="segment-btn">
-                  <input type="radio" name="side" value="Bride" checked />
-                  <span>Bride's Guest</span>
-                </label>
-                <label class="segment-btn">
-                  <input type="radio" name="side" value="Groom" />
-                  <span>Groom's Guest</span>
-                </label>
-                <label class="segment-btn">
-                  <input type="radio" name="side" value="Both" />
-                  <span>Both</span>
-                </label>
-              </div>
-            </div>
-            <div class="form-row">
-              <label for="postal" class="form-label">Postal Code</label>
-              <input type="text" id="postal" name="postal" class="form-input" placeholder="107-0062" />
-            </div>
-            <div class="form-row">
-              <label for="address" class="form-label">Address</label>
-              <input type="text" id="address" name="address" class="form-input" placeholder="City, Street, Building" />
-            </div>
-            <div class="form-row">
-              <label for="phone" class="form-label">Phone</label>
-              <input type="tel" id="phone" name="phone" class="form-input" placeholder="090-1234-5678" />
-            </div>
-            <div class="form-row">
-              <label for="guest-message" class="form-label">Message</label>
-              <textarea id="guest-message" name="guestMessage" rows="4" class="form-textarea" placeholder="Write a note for Yuri &amp; Tomoro..."></textarea>
+          </div>
+        </div>
+
+        <!-- 03 Profile (Sticky Başlık) -->
+        <div class="sticky-step sticky-step--3">
+          <div class="hairline"></div>
+          <p class="step-label">03 Profile</p>
+        </div>
+
+        <div class="form-section-body form-section-body--indent2">
+          <div class="f-row">
+            <label for="f-sei" class="f-label"><span class="req">（必須）</span><span>お名前</span></label>
+            <div class="f-control f-split">
+              <input id="f-sei" name="sei" type="text" class="f-input" placeholder="田中" required />
+              <input id="f-mei" name="mei" type="text" class="f-input" placeholder="太郎" required />
             </div>
           </div>
 
-          <div class="form-submit-wrap">
-            <button type="submit" class="submit-btn">Send Reply</button>
-            <p class="submit-note">Your personal information will be used solely for wedding preparations.</p>
-            <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+          <div class="f-row">
+            <label for="f-furi-sei" class="f-label"><span class="req">（必須）</span><span>ふりがな</span></label>
+            <div class="f-control f-split">
+              <input id="f-furi-sei" name="furiSei" type="text" class="f-input" placeholder="たなか" required />
+              <input id="f-furi-mei" name="furiMei" type="text" class="f-input" placeholder="たろう" required />
+            </div>
           </div>
-        </form>
-      </div>
+
+          <div class="f-row">
+            <label for="f-email" class="f-label"><span class="req">（必須）</span><span>メールアドレス</span></label>
+            <div class="f-control">
+              <input id="f-email" name="email" type="email" class="f-input" placeholder="メールアドレスを入力してください" required />
+            </div>
+          </div>
+
+          <div class="f-row">
+            <div class="f-label"><span class="req">（必須）</span><span>性別</span></div>
+            <div class="f-control radio-cards">
+              <label class="radio-card"><input type="radio" name="gender" value="男性" required /><span>男性</span></label>
+              <label class="radio-card"><input type="radio" name="gender" value="女性" required /><span>女性</span></label>
+              <label class="radio-card"><input type="radio" name="gender" value="無回答" required /><span>無回答</span></label>
+            </div>
+          </div>
+
+          <div class="f-row">
+            <label for="f-zip" class="f-label"><span class="opt">（任意）</span><span>郵便番号</span></label>
+            <div class="f-control">
+              <input id="f-zip" name="zip" type="text" class="f-input" placeholder="111-1111の形式で入力してください" />
+            </div>
+          </div>
+
+          <div class="f-row">
+            <label for="f-addr" class="f-label"><span class="opt">（任意）</span><span>ご住所</span></label>
+            <div class="f-control">
+              <input id="f-addr" name="address" type="text" class="f-input" placeholder="住所を入力してください" />
+            </div>
+          </div>
+
+          <div class="f-row">
+            <label for="f-tel" class="f-label"><span class="opt">（任意）</span><span>電話番号</span></label>
+            <div class="f-control">
+              <input id="f-tel" name="tel" type="tel" class="f-input" placeholder="111-1111-1111の形式で入力してください" />
+            </div>
+          </div>
+
+          <div class="f-row f-row--top">
+            <label for="f-remarks" class="f-label">
+              <span class="req">（必須）</span>
+              <span>備考<small>（アレルギー等）</small></span>
+            </label>
+            <div class="f-control">
+              <textarea
+                id="f-remarks"
+                name="remarks"
+                class="f-textarea"
+                placeholder="アレルギーの有無 その他の注意事項をお書きください 特にない場合は「なし」とご入力ください"
+                required
+              ></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gönder Butonu -->
+        <div class="form-submit-area">
+          <button type="submit" class="submit-btn">
+            <span class="submit-btn__mask">
+              <span class="submit-btn__text">上記内容で送信する</span>
+              <span class="submit-btn__text">上記内容で送信する</span>
+            </span>
+            <span class="submit-btn__arrow" aria-hidden="true">&rarr;</span>
+          </button>
+          <p class="f-note">※ 送信の際に数十秒ほどお時間がかかる場合がございますが画面を消さずにそのままお待ちください</p>
+          <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+        </div>
+      </form>
     </section>
   </main>
 
+  <!-- =========================================
+       7. FOOTER (Tam Ekran Kapanış + Special Thanks)
+       ========================================= -->
   <footer class="site-footer">
-    <div class="footer-photo-wrapper">
-      <img
-        src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1600&q=80"
-        alt="Couple walking together in architectural colonnade"
-        class="footer-photo"
-      />
-    </div>
-    <div class="footer-bar">
-      <p class="footer-copy">&copy; 2026 Wedding Invitation &mdash; Yuri &amp; Tomoro</p>
-      <a href="#top" class="back-to-top">Back to Top &uarr;</a>
+    <img
+      src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1800&q=80"
+      alt="Toyoda Auditorium, Nagoya University"
+      class="footer-bg"
+    />
+    <div class="footer-overlay">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <p class="footer-title-1 appear-item anim-up-30" data-delay="400">Wedding</p>
+          <p class="footer-title-2 appear-item anim-up-30" data-delay="400">Invitation</p>
+          <p class="footer-names appear-item anim-fade" data-delay="400">
+            Yuri Kunimatsu &amp; Tomoro Sugawara<br />
+            Wedding Ceremony
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-credits">
+        <p class="credits-heading appear-item anim-up-30" data-delay="600">Special Thanks</p>
+        <ul class="credits-list appear-item anim-fade" data-delay="600">
+          <li>
+            <span class="credit-role">Photography</span>
+            <span class="credit-name">Hiroaki Tanooka</span>
+          </li>
+          <li>
+            <span class="credit-role">Hair &amp; Makeup</span>
+            <span class="credit-name">Misato Akagi</span>
+          </li>
+          <li>
+            <span class="credit-role">Styling</span>
+            <span class="credit-name">Chisaki Kaneda</span>
+          </li>
+          <li>
+            <span class="credit-role">Location</span>
+            <span class="credit-name">Toyoda Auditorium,<br />Nagoya University</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; All Rights Reserved.&nbsp;Sugawara</p>
+      </div>
     </div>
   </footer>
 
