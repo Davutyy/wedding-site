@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wedding Invitation | v0.4</title>
-  <!-- Google Fonts: Editorial Sans + Handwritten Script -->
+  <title>Wedding Invitation | v0.5</title>
+  <!-- Google Fonts: Editorial Sans + Serif + Handwritten Script -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -206,12 +206,82 @@
       </div>
     </section>
 
-    <!-- Sonraki sürüm (v0.5) için yer tutucu -->
-    <section id="profile" class="placeholder-next">
-      <p>v0.5 — Bride and Groom bölümü burada yer alacak.</p>
-    </section>
-  </main>
+    <!-- v0.5: Bride and Groom (Gelin ve Damat Tanıtım Bölümü) -->
+    <section class="profile-section" id="profile">
+      <!-- Kayan Arka Plan Metni (Marquee) -->
+      <div class="profile-marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Bride and Groom</span>
+          <span>Bride and Groom</span>
+          <span>Bride and Groom</span>
+          <span>Bride and Groom</span>
+        </div>
+      </div>
 
-  <script src="script.js"></script>
-</body>
-</html>
+      <div class="profile-container">
+        <!-- 1. Blok: Gelin (Sol Kolaj + Sağ Biyografi) -->
+        <article class="profile-row profile-bride">
+          <div class="profile-collage collage-bride">
+            <div class="collage-beam beam-left" aria-hidden="true"></div>
+            <div class="collage-item item-tall-tl">
+              <img
+                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80"
+                alt="Bride standing portrait"
+              />
+            </div>
+            <div class="collage-item item-wide-tr">
+              <img
+                src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=500&q=80"
+                alt="Autumn floral detail"
+              />
+            </div>
+            <div class="collage-item item-wide-bl">
+              <img
+                src="https://images.unsplash.com/photo-1464820453369-31d2c0b651af?auto=format&fit=crop&w=500&q=80"
+                alt="Warm botanical blossoms"
+              />
+            </div>
+            <div class="collage-item item-square-br">
+              <img
+                src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=500&q=80"
+                alt="Bride seated portrait"
+              />
+            </div>
+          </div>
+
+          <div class="profile-info">
+            <div class="profile-name-row">
+              <h3 class="profile-name">Hana</h3>
+              <span class="profile-role">BRIDE</span>
+            </div>
+            <p class="profile-bio">
+              Born in Kyoto and working as a floral stylist. Loves morning
+              pour-over coffee, quiet museums, and long walks through autumn
+              gardens. Always looking forward to welcoming friends around a warm
+              dinner table.
+            </p>
+            <p class="profile-meta">Favorite: Seasonal flowers &amp; film photography</p>
+          </div>
+        </article>
+
+        <!-- 2. Blok: Damat (Sol Biyografi + Sağ Kolaj) -->
+        <article class="profile-row profile-groom">
+          <div class="profile-info">
+            <div class="profile-name-row">
+              <h3 class="profile-name">Kenji</h3>
+              <span class="profile-role">GROOM</span>
+            </div>
+            <p class="profile-bio">
+              Born in Tokyo and working as an architectural designer. Enjoys
+              minimalist spaces, weekend cycling along the river, and exploring
+              small neighborhood bakeries. Grateful for every moment shared with
+              family and friends.
+            </p>
+            <p class="profile-meta">Favorite: Architecture, jazz &amp; espresso</p>
+          </div>
+
+          <div class="profile-collage collage-groom">
+            <div class="collage-beam beam-right" aria-hidden="true"></div>
+            <div class="collage-item item-wide-tl">
+              <img
+                src="

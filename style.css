@@ -399,7 +399,7 @@ a {
 .share-section {
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 40px 40px 104px;
+  padding: 40px 40px 88px;
 }
 
 .share-container {
@@ -440,7 +440,6 @@ a {
   color: var(--text-muted);
 }
 
-/* Orta + Sağ Açık Gri Panel ve Açılı Görsel */
 .share-feature-box {
   position: relative;
   display: grid;
@@ -453,7 +452,6 @@ a {
   position: relative;
   width: 100%;
   min-height: 300px;
-  /* Ekran görüntüsündeki sol üstten açılı kesim */
   clip-path: polygon(0 38px, 100% 0, 100% 100%, 0 100%);
   overflow: hidden;
   background-color: #c96f1b;
@@ -484,6 +482,209 @@ a {
   line-height: 1.95;
   letter-spacing: 0.03em;
   color: var(--text-secondary);
+}
+
+/* =========================================
+   BRIDE AND GROOM SECTION (v0.5)
+   ========================================= */
+.profile-section {
+  padding: 24px 0 112px;
+  overflow: hidden;
+}
+
+/* Kayan Açık Gri Başlık Şeridi */
+.profile-marquee {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  margin-bottom: 64px;
+  user-select: none;
+}
+
+.marquee-track {
+  display: inline-flex;
+  gap: 48px;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marquee-track span {
+  font-family: var(--font-sans);
+  font-size: clamp(2.8rem, 6vw, 4.8rem);
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: rgba(44, 44, 44, 0.08);
+  line-height: 1.1;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.profile-container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 104px;
+}
+
+/* Profil Satırı */
+.profile-row {
+  display: grid;
+  align-items: center;
+  gap: 64px;
+}
+
+.profile-bride {
+  grid-template-columns: 1.35fr 1fr;
+}
+
+.profile-groom {
+  grid-template-columns: 1fr 1.35fr;
+}
+
+/* 4'lü Asimetrik Fotoğraf Kolajı */
+.profile-collage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 36px;
+  row-gap: 28px;
+  align-items: end;
+}
+
+/* Arka plandaki çok hafif geometrik ışık/gölge şekli */
+.collage-beam {
+  position: absolute;
+  inset: 12% 10% 8% 10%;
+  background: linear-gradient(180deg, rgba(232, 232, 229, 0.65) 0%, rgba(245, 245, 244, 0) 100%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.beam-left {
+  clip-path: polygon(22% 0, 52% 0, 88% 100%, 4% 100%);
+}
+
+.beam-right {
+  clip-path: polygon(48% 0, 78% 0, 96% 100%, 12% 100%);
+}
+
+.collage-item {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  background-color: #e2e2e0;
+}
+
+/* Gelin Kolajı Oranları */
+.item-tall-tl {
+  aspect-ratio: 3 / 4;
+  width: 88%;
+  justify-self: start;
+}
+
+.item-wide-tr {
+  aspect-ratio: 4 / 3;
+  width: 82%;
+  justify-self: end;
+  margin-bottom: 10px;
+}
+
+.item-wide-bl {
+  aspect-ratio: 16 / 10;
+  width: 92%;
+  justify-self: start;
+  align-self: start;
+}
+
+.item-square-br {
+  aspect-ratio: 4 / 5;
+  width: 78%;
+  justify-self: end;
+  align-self: start;
+}
+
+/* Damat Kolajı Oranları (Simetrik) */
+.item-wide-tl {
+  aspect-ratio: 4 / 3;
+  width: 82%;
+  justify-self: start;
+  margin-bottom: 10px;
+}
+
+.item-tall-tr {
+  aspect-ratio: 3 / 4;
+  width: 88%;
+  justify-self: end;
+}
+
+.item-square-bl {
+  aspect-ratio: 4 / 5;
+  width: 78%;
+  justify-self: start;
+  align-self: start;
+}
+
+.item-wide-br {
+  aspect-ratio: 16 / 10;
+  width: 92%;
+  justify-self: end;
+  align-self: start;
+}
+
+/* Biyografi Metin Alanı */
+.profile-info {
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.profile-groom .profile-info {
+  justify-self: end;
+}
+
+.profile-name-row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.profile-name {
+  font-family: var(--font-script);
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+
+.profile-role {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+}
+
+.profile-bio {
+  font-size: 12px;
+  line-height: 1.95;
+  letter-spacing: 0.03em;
+  color: var(--text-secondary);
+}
+
+.profile-meta {
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e2e0;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
 }
 
 /* Sonraki Sürüm Yer Tutucu */
@@ -575,6 +776,36 @@ a {
 
   .share-content {
     padding: 36px 32px;
+  }
+
+  .profile-section {
+    padding: 16px 0 72px;
+  }
+
+  .profile-marquee {
+    margin-bottom: 40px;
+  }
+
+  .profile-container {
+    padding: 0 24px;
+    gap: 64px;
+  }
+
+  .profile-bride,
+  .profile-groom {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  /* Mobilde Damat fotoğrafı metnin üstünde dursun */
+  .profile-groom .profile-collage {
+    order: -1;
+  }
+
+  .profile-info,
+  .profile-groom .profile-info {
+    max-width: 100%;
+    justify-self: start;
   }
 }
 
@@ -681,5 +912,27 @@ a {
   .share-content {
     padding: 28px 20px;
     gap: 14px;
+  }
+
+  .profile-container {
+    padding: 0 18px;
+    gap: 56px;
+  }
+
+  .profile-collage {
+    column-gap: 16px;
+    row-gap: 16px;
+  }
+
+  .item-tall-tl,
+  .item-wide-tr,
+  .item-wide-bl,
+  .item-square-br,
+  .item-wide-tl,
+  .item-tall-tr,
+  .item-square-bl,
+  .item-wide-br {
+    width: 100%;
+    margin-bottom: 0;
   }
 }
