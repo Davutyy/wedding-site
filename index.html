@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wedding Invitation | v0.6</title>
+  <title>Wedding Invitation | Kenji &amp; Hana</title>
   <!-- Google Fonts: Editorial Sans + Serif + Handwritten Script -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -313,7 +313,6 @@
     <!-- v0.6: Schedule & Place (Koyu Zemin Program ve Mekan Bölümü) -->
     <section class="dark-info-section" id="schedule">
       <div class="dark-info-card">
-        <!-- Üst Dekoratif Nokta Şeridi -->
         <div class="dark-dots-row" aria-hidden="true">
           <span></span><span></span><span></span><span></span><span></span>
         </div>
@@ -347,7 +346,6 @@
             <span class="place-sub">THE GARDEN HOUSE AOYAMA</span>
           </div>
 
-          <!-- Yatay Mekan Fotoğraf Galerisi -->
           <div class="place-gallery">
             <div class="place-photo">
               <img
@@ -363,7 +361,6 @@
             </div>
           </div>
 
-          <!-- Adres ve Ulaşım Bilgileri -->
           <div class="place-details">
             <div class="place-detail-row">
               <span class="detail-label">Address</span>
@@ -397,18 +394,257 @@
           </div>
         </div>
 
-        <!-- Alt Dekoratif Nokta Şeridi -->
         <div class="dark-dots-row dark-dots-bottom" aria-hidden="true">
           <span></span><span></span><span></span><span></span><span></span>
         </div>
       </div>
     </section>
 
-    <!-- Sonraki sürüm (v0.7) için yer tutucu -->
-    <section id="reply" class="placeholder-next">
-      <p>v0.7 — Reply (RSVP Katılım Formu ve Alt Bilgi) bölümü burada yer alacak.</p>
+    <!-- v1.0: Kavisli Geçiş Fotoğrafı -->
+    <div class="reply-banner">
+      <img
+        src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1600&q=80"
+        alt="Couple standing against minimalist architectural wall"
+        class="reply-banner-img"
+      />
+      <svg
+        class="reply-curve-mask"
+        viewBox="0 0 1440 160"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path d="M0,20 Q680,10 1440,150 L1440,160 L0,160 Z" fill="#f5f5f4" />
+      </svg>
+    </div>
+
+    <!-- v1.0: Reply (RSVP Katılım Formu) -->
+    <section class="reply-section" id="reply">
+      <div class="reply-container">
+        <div class="reply-header">
+          <h2 class="reply-title">Reply</h2>
+          <p class="reply-subtitle">RSVP / ATTENDANCE</p>
+          <p class="reply-lead">
+            Kindly reply by <strong>October 15, 2023</strong> so we can prepare
+            a warm seat for you.
+          </p>
+        </div>
+
+        <form id="rsvp-form" class="rsvp-form" novalidate>
+          <!-- Grup 1: Katılım Durumu -->
+          <div class="form-group-block">
+            <h3 class="form-block-title">Attendance</h3>
+
+            <div class="form-row">
+              <span class="form-label">Status <span class="req">*</span></span>
+              <div class="choice-group">
+                <label class="choice-pill">
+                  <input type="radio" name="attendance" value="Attend" checked />
+                  <span>Joyfully Attend</span>
+                </label>
+                <label class="choice-pill">
+                  <input type="radio" name="attendance" value="Decline" />
+                  <span>Regretfully Decline</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <span class="form-label">Events</span>
+              <div class="choice-group">
+                <label class="choice-pill">
+                  <input type="checkbox" name="events" value="Ceremony" checked />
+                  <span>Ceremony (14:30)</span>
+                </label>
+                <label class="choice-pill">
+                  <input type="checkbox" name="events" value="Reception" checked />
+                  <span>Reception Party</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Grup 2: Alerji ve Diyet Notları -->
+          <div class="form-group-block">
+            <h3 class="form-block-title">Dietary &amp; Notes</h3>
+
+            <div class="form-row">
+              <label for="allergies" class="form-label">Food Allergies</label>
+              <div class="input-col">
+                <textarea
+                  id="allergies"
+                  name="allergies"
+                  rows="3"
+                  class="form-textarea"
+                  placeholder="Please let us know if you have any food allergies or dietary restrictions."
+                ></textarea>
+                <span class="field-hint">Leave blank if none.</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <span class="form-label">Transportation</span>
+              <div class="choice-group">
+                <label class="choice-pill">
+                  <input type="radio" name="transport" value="Train" checked />
+                  <span>Public Transit</span>
+                </label>
+                <label class="choice-pill">
+                  <input type="radio" name="transport" value="Car" />
+                  <span>By Car (Parking needed)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Grup 3: Misafir Bilgileri -->
+          <div class="form-group-block">
+            <h3 class="form-block-title">Guest Information</h3>
+
+            <div class="form-row">
+              <label for="last-name" class="form-label">Name <span class="req">*</span></label>
+              <div class="input-split">
+                <input
+                  type="text"
+                  id="last-name"
+                  name="lastName"
+                  class="form-input"
+                  placeholder="Last Name"
+                  required
+                />
+                <input
+                  type="text"
+                  id="first-name"
+                  name="firstName"
+                  class="form-input"
+                  placeholder="First Name"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="kana-last" class="form-label">Reading / Phonetic</label>
+              <div class="input-split">
+                <input
+                  type="text"
+                  id="kana-last"
+                  name="kanaLast"
+                  class="form-input"
+                  placeholder="Last (Optional)"
+                />
+                <input
+                  type="text"
+                  id="kana-first"
+                  name="kanaFirst"
+                  class="form-input"
+                  placeholder="First (Optional)"
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="email" class="form-label">Email <span class="req">*</span></label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-input"
+                placeholder="example@email.com"
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <span class="form-label">Guest Side</span>
+              <div class="segment-group">
+                <label class="segment-btn">
+                  <input type="radio" name="side" value="Bride" checked />
+                  <span>Bride's Guest</span>
+                </label>
+                <label class="segment-btn">
+                  <input type="radio" name="side" value="Groom" />
+                  <span>Groom's Guest</span>
+                </label>
+                <label class="segment-btn">
+                  <input type="radio" name="side" value="Both" />
+                  <span>Both</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="postal" class="form-label">Postal Code</label>
+              <input
+                type="text"
+                id="postal"
+                name="postal"
+                class="form-input"
+                placeholder="107-0062"
+              />
+            </div>
+
+            <div class="form-row">
+              <label for="address" class="form-label">Address</label>
+              <input
+                type="text"
+                id="address"
+                name="address"
+                class="form-input"
+                placeholder="City, Street, Building"
+              />
+            </div>
+
+            <div class="form-row">
+              <label for="phone" class="form-label">Phone</label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                class="form-input"
+                placeholder="090-1234-5678"
+              />
+            </div>
+
+            <div class="form-row">
+              <label for="guest-message" class="form-label">Message</label>
+              <textarea
+                id="guest-message"
+                name="guestMessage"
+                rows="4"
+                class="form-textarea"
+                placeholder="Write a note for Kenji &amp; Hana..."
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Gönder Butonu ve Durum Mesajı -->
+          <div class="form-submit-wrap">
+            <button type="submit" class="submit-btn">Send Reply</button>
+            <p class="submit-note">
+              Your personal information will be used solely for wedding
+              preparations.
+            </p>
+            <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+          </div>
+        </form>
+      </div>
     </section>
   </main>
+
+  <!-- v1.0: Geniş Kapanış Fotoğrafı ve Alt Bilgi -->
+  <footer class="site-footer">
+    <div class="footer-photo-wrapper">
+      <img
+        src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1600&q=80"
+        alt="Couple walking together in architectural colonnade"
+        class="footer-photo"
+      />
+    </div>
+    <div class="footer-bar">
+      <p class="footer-copy">&copy; 2023 Wedding Invitation &mdash; Kenji &amp; Hana</p>
+      <a href="#top" class="back-to-top">Back to Top &uarr;</a>
+    </div>
+  </footer>
 
   <script src="script.js"></script>
 </body>
