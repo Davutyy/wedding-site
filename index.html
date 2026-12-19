@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wedding Invitation | v0.5</title>
+  <title>Wedding Invitation | v0.6</title>
   <!-- Google Fonts: Editorial Sans + Serif + Handwritten Script -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -208,7 +208,6 @@
 
     <!-- v0.5: Bride and Groom (Gelin ve Damat Tanıtım Bölümü) -->
     <section class="profile-section" id="profile">
-      <!-- Kayan Arka Plan Metni (Marquee) -->
       <div class="profile-marquee" aria-hidden="true">
         <div class="marquee-track">
           <span>Bride and Groom</span>
@@ -219,7 +218,7 @@
       </div>
 
       <div class="profile-container">
-        <!-- 1. Blok: Gelin (Sol Kolaj + Sağ Biyografi) -->
+        <!-- 1. Blok: Gelin -->
         <article class="profile-row profile-bride">
           <div class="profile-collage collage-bride">
             <div class="collage-beam beam-left" aria-hidden="true"></div>
@@ -264,7 +263,7 @@
           </div>
         </article>
 
-        <!-- 2. Blok: Damat (Sol Biyografi + Sağ Kolaj) -->
+        <!-- 2. Blok: Damat -->
         <article class="profile-row profile-groom">
           <div class="profile-info">
             <div class="profile-name-row">
@@ -284,4 +283,133 @@
             <div class="collage-beam beam-right" aria-hidden="true"></div>
             <div class="collage-item item-wide-tl">
               <img
-                src="
+                src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=500&q=80"
+                alt="Green forest foliage texture"
+              />
+            </div>
+            <div class="collage-item item-tall-tr">
+              <img
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80"
+                alt="Groom standing portrait"
+              />
+            </div>
+            <div class="collage-item item-square-bl">
+              <img
+                src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&q=80"
+                alt="Groom close-up portrait"
+              />
+            </div>
+            <div class="collage-item item-wide-br">
+              <img
+                src="https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=500&q=80"
+                alt="Peaceful green landscape"
+              />
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- v0.6: Schedule & Place (Koyu Zemin Program ve Mekan Bölümü) -->
+    <section class="dark-info-section" id="schedule">
+      <div class="dark-info-card">
+        <!-- Üst Dekoratif Nokta Şeridi -->
+        <div class="dark-dots-row" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <!-- Schedule Bloğu -->
+        <div class="schedule-block">
+          <h2 class="dark-heading">Schedule</h2>
+
+          <div class="schedule-list">
+            <div class="schedule-item">
+              <span class="schedule-label">Date</span>
+              <span class="schedule-value schedule-date">
+                2023.11.03 <small>FRI</small>
+              </span>
+            </div>
+            <div class="schedule-item">
+              <span class="schedule-label">Reception</span>
+              <span class="schedule-value">14:00</span>
+            </div>
+            <div class="schedule-item">
+              <span class="schedule-label">Ceremony</span>
+              <span class="schedule-value">14:30</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Place Bloğu -->
+        <div class="place-block" id="place">
+          <div class="place-header">
+            <h2 class="dark-heading">Place</h2>
+            <span class="place-sub">THE GARDEN HOUSE AOYAMA</span>
+          </div>
+
+          <!-- Yatay Mekan Fotoğraf Galerisi -->
+          <div class="place-gallery">
+            <div class="place-photo">
+              <img
+                src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80"
+                alt="Warm wooden ceremony hall"
+              />
+            </div>
+            <div class="place-photo place-photo-wide">
+              <img
+                src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80"
+                alt="Reception dining hall interior"
+              />
+            </div>
+          </div>
+
+          <!-- Adres ve Ulaşım Bilgileri -->
+          <div class="place-details">
+            <div class="place-detail-row">
+              <span class="detail-label">Address</span>
+              <span class="detail-value">
+                5-7-21 Minami-Aoyama, Minato-ku, Tokyo 107-0062
+              </span>
+            </div>
+            <div class="place-detail-row">
+              <span class="detail-label">Phone</span>
+              <span class="detail-value">03-1234-5678</span>
+            </div>
+            <div class="place-detail-row">
+              <span class="detail-label">Access</span>
+              <span class="detail-value">
+                5 minutes walk from Omotesando Station (Exit B1)<br />
+                Ginza, Chiyoda, and Hanzomon Lines
+              </span>
+            </div>
+          </div>
+
+          <div class="place-map-row">
+            <a
+              href="https://maps.google.com/?q=Minami-Aoyama+Tokyo"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="map-link"
+            >
+              <span>Google Map</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Alt Dekoratif Nokta Şeridi -->
+        <div class="dark-dots-row dark-dots-bottom" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sonraki sürüm (v0.7) için yer tutucu -->
+    <section id="reply" class="placeholder-next">
+      <p>v0.7 — Reply (RSVP Katılım Formu ve Alt Bilgi) bölümü burada yer alacak.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

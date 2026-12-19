@@ -1,4 +1,4 @@
-// v0.5 - Smooth Scroll ve Sayfa Etkileşimleri
+// v0.6 - Smooth Scroll ve Sayfa Etkileşimleri
 document.addEventListener('DOMContentLoaded', () => {
   const anchorLinks = document.querySelectorAll('a[href^="#"]');
 
