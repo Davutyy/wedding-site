@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wedding Invitation | v0.1</title>
-
-  <!-- Google Fonts: Editorial Sans, Serif ve El Yazısı -->
+  <title>Wedding Invitation | v0.2</title>
+  <!-- Google Fonts: Editorial Sans + Handwritten Script -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -24,58 +23,88 @@
     </nav>
   </header>
 
-  <!-- Sayfa Ana İskeleti (İteratif olarak doldurulacak) -->
   <main>
-    <section id="hero" class="section-skeleton">
-      <div class="container">
-        <span class="version-badge">v0.1 İskelet</span>
-        <h1>Wedding Invitation</h1>
-        <p class="skeleton-note">Hero ve Karşılama Bölümü (v0.2'de eklenecek)</p>
+    <!-- v0.2: Hero ve Karşılama Bölümü -->
+    <section class="hero" id="top">
+      <div class="hero-top">
+        <!-- Sol Başlık -->
+        <div class="hero-title-group">
+          <h1 class="hero-title">
+            Wedding<br />Invitation
+          </h1>
+          <p class="hero-subtitle">We are getting married</p>
+        </div>
+
+        <!-- Orta Tarih ve Aşağı Kaydır -->
+        <div class="hero-date-group">
+          <div class="hero-date">
+            <span class="date-main">2023.11.03</span>
+            <span class="date-day">FRI</span>
+          </div>
+          <a href="#message" class="see-more-link">
+            <span>See more</span>
+            <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M2 4L6 8L10 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Sağ Üst İkili Fotoğraf Kolajı -->
+        <div class="hero-collage">
+          <div class="collage-main">
+            <img
+              src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80"
+              alt="Couple portrait"
+            />
+          </div>
+          <div class="collage-sub">
+            <img
+              src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=300&q=80"
+              alt="Couple detail"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Ana Görsel + Kavisli Üst Kesim + Sağ Yan Metin -->
+      <div class="hero-visual-row">
+        <div class="hero-main-photo-wrapper">
+          <!-- Ekran görüntüsündeki üst kavisli beyaz kesim -->
+          <svg
+            class="hero-curve-mask"
+            viewBox="0 0 1000 180"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path d="M0,0 L1000,0 L1000,150 Q450,150 0,0 Z" fill="#f5f5f4" />
+          </svg>
+          <img
+            src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1400&q=80"
+            alt="Couple standing in architectural plaza"
+            class="hero-main-photo"
+          />
+        </div>
+
+        <!-- Sağ Yan Editoryal Metin -->
+        <aside class="hero-side-note">
+          <p class="side-heading">
+            Share<br />
+            the<br />
+            <span class="script-accent">Time</span>
+          </p>
+          <p class="side-caption">
+            Thank you for always<br />
+            supporting us.
+          </p>
+        </aside>
       </div>
     </section>
 
-    <section id="message" class="section-skeleton">
-      <div class="container">
-        <h2>Message to you</h2>
-        <p class="skeleton-note">Mesaj ve Çift Fotoğrafı Bölümü (v0.3'te eklenecek)</p>
-      </div>
-    </section>
-
-    <section id="share" class="section-skeleton">
-      <div class="container">
-        <h2>Share the Time</h2>
-        <p class="skeleton-note">Editoryal Bölümü (v0.4'te eklenecek)</p>
-      </div>
-    </section>
-
-    <section id="profile" class="section-skeleton">
-      <div class="container">
-        <h2>Bride and Groom</h2>
-        <p class="skeleton-note">Gelin ve Damat Tanıtım Bölümü (v0.5'te eklenecek)</p>
-      </div>
-    </section>
-
-    <section id="schedule" class="section-skeleton section-dark">
-      <div class="container">
-        <h2>Schedule &amp; Place</h2>
-        <p class="skeleton-note" id="place">Program ve Mekan Bilgileri (v0.6'da eklenecek)</p>
-      </div>
-    </section>
-
-    <section id="reply" class="section-skeleton">
-      <div class="container">
-        <h2>Reply</h2>
-        <p class="skeleton-note">Katılım (RSVP) Formu (v0.7'de eklenecek)</p>
-      </div>
+    <!-- Sonraki sürüm (v0.3) için yer tutucu -->
+    <section id="message" class="placeholder-next">
+      <p>v0.3 — Message to you bölümü burada yer alacak.</p>
     </section>
   </main>
-
-  <!-- Alt Bilgi -->
-  <footer class="site-footer">
-    <div class="container">
-      <p class="copyright">&copy; 2023 Wedding Invitation</p>
-    </div>
-  </footer>
 
   <script src="script.js"></script>
 </body>

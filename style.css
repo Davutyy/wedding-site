@@ -1,25 +1,19 @@
 /* =========================================
-   v0.1 — TEMEL DEĞİŞKENLER & RESET
+   RESET & VARIABLES
    ========================================= */
 :root {
-  /* Renk Paleti (Ekran görüntüsüyle birebir) */
   --bg-page: #f5f5f4;
-  --bg-surface: #ffffff;
-  --bg-dark: #2b2b2b;
   --text-primary: #2c2c2c;
   --text-secondary: #6e6e6e;
   --text-muted: #9a9a9a;
-  --text-on-dark: #f5f5f4;
-  --border-light: #e2e2e0;
+  --dark-surface: #2b2b2b;
+  --white: #ffffff;
 
-  /* Tipografi */
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-script: 'La Belle Aurore', cursive;
 
-  /* Ölçüler */
   --container-max: 1200px;
-  --space-section: 96px;
 }
 
 *,
@@ -46,8 +40,9 @@ body {
 
 img {
   display: block;
-  max-width: 100%;
-  height: auto;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 a {
@@ -56,15 +51,8 @@ a {
 }
 
 /* =========================================
-   KONTEYNER & ÜST MENÜ
+   HEADER / TOP NAVIGATION
    ========================================= */
-.container {
-  width: 100%;
-  max-width: var(--container-max);
-  margin: 0 auto;
-  padding: 0 40px;
-}
-
 .site-header {
   position: fixed;
   top: 0;
@@ -88,7 +76,7 @@ a {
   font-size: 11px;
   letter-spacing: 0.08em;
   color: var(--text-secondary);
-  background-color: rgba(255, 255, 255, 0.8);
+  background-color: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(6px);
   padding: 6px 16px;
   border-radius: 2px;
@@ -96,15 +84,15 @@ a {
 }
 
 .nav-link:hover {
-  background-color: var(--bg-surface);
+  background-color: var(--white);
   color: var(--text-primary);
 }
 
 .nav-btn {
   font-size: 11px;
   letter-spacing: 0.08em;
-  color: var(--bg-surface);
-  background-color: var(--bg-dark);
+  color: var(--white);
+  background-color: var(--dark-surface);
   padding: 6px 18px;
   border-radius: 2px;
   transition: opacity 0.25s ease;
@@ -115,65 +103,223 @@ a {
 }
 
 /* =========================================
-   v0.1 İSKELET BÖLÜM STİLLERİ
+   HERO SECTION (v0.2)
    ========================================= */
-.section-skeleton {
-  padding: var(--space-section) 0;
-  border-bottom: 1px dashed var(--border-light);
+.hero {
+  position: relative;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 56px 40px 80px;
 }
 
-.section-dark {
-  background-color: var(--bg-dark);
-  color: var(--text-on-dark);
-  border-bottom: none;
+/* Üst Bilgi Grid'i */
+.hero-top {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 0.9fr;
+  align-items: start;
+  gap: 24px;
+  position: relative;
+  z-index: 5;
 }
 
-.version-badge {
-  display: inline-block;
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  padding: 4px 10px;
-  border: 1px solid var(--border-light);
-  color: var(--text-secondary);
-  margin-bottom: 16px;
-}
-
-.section-skeleton h1 {
-  font-size: clamp(2rem, 4vw, 3.4rem);
+/* Sol Başlık */
+.hero-title {
+  font-family: var(--font-sans);
   font-weight: 400;
+  font-size: clamp(2.4rem, 4.4vw, 3.8rem);
+  line-height: 1.08;
   letter-spacing: -0.02em;
-  margin-bottom: 8px;
+  color: var(--text-primary);
 }
 
-.section-skeleton h2 {
-  font-size: clamp(1.4rem, 2.5vw, 2rem);
+.hero-subtitle {
+  margin-top: 12px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Orta Tarih Alanı */
+.hero-date-group {
+  padding-top: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.hero-date {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.date-main {
+  font-family: var(--font-sans);
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
   font-weight: 400;
-  margin-bottom: 8px;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
 }
 
-.skeleton-note {
-  font-size: 13px;
-  color: var(--text-muted);
+.date-day {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--text-secondary);
 }
 
-.site-footer {
-  padding: 32px 0;
-  background-color: var(--bg-dark);
-  color: var(--text-muted);
-  text-align: center;
+.see-more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 11px;
   letter-spacing: 0.08em;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--text-primary);
+  padding-bottom: 3px;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.see-more-link:hover {
+  opacity: 0.65;
+  transform: translateY(2px);
+}
+
+/* Sağ Üst Fotoğraf Kolajı */
+.hero-collage {
+  position: relative;
+  justify-self: end;
+  width: 190px;
+  height: 225px;
+  margin-top: 8px;
+}
+
+.collage-main {
+  width: 165px;
+  height: 215px;
+  overflow: hidden;
+  background-color: #e5e5e5;
+}
+
+.collage-sub {
+  position: absolute;
+  right: -14px;
+  bottom: -14px;
+  width: 78px;
+  height: 96px;
+  overflow: hidden;
+  border: 3px solid var(--bg-page);
+  background-color: #dcdcdc;
+}
+
+/* Ana Görsel + Sağ Yan Metin */
+.hero-visual-row {
+  display: grid;
+  grid-template-columns: 3.2fr 1fr;
+  align-items: end;
+  gap: 40px;
+  margin-top: -54px; /* Kavisli üst alanın başlıkla örtüşmesi */
+  position: relative;
+  z-index: 2;
+}
+
+.hero-main-photo-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: #d9d9d9;
+}
+
+.hero-curve-mask {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 28%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.hero-main-photo {
+  position: relative;
+  z-index: 1;
+  object-position: center 45%;
+}
+
+/* Sağ Yan Editoryal Metin */
+.hero-side-note {
+  padding-bottom: 12px;
+}
+
+.side-heading {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  line-height: 1.35;
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+.script-accent {
+  font-family: var(--font-script);
+  font-size: 1.65rem;
+  font-weight: 400;
+  display: inline-block;
+  margin-top: 2px;
+  color: var(--text-primary);
+}
+
+.side-caption {
+  margin-top: 14px;
+  font-size: 10px;
+  line-height: 1.7;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+/* Sonraki Sürüm Yer Tutucu */
+.placeholder-next {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 60px 40px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  border-top: 1px dashed #dcdcdc;
 }
 
 /* =========================================
-   RESPONSIVE (375px MOBİL UYUMLU)
+   RESPONSIVE: TABLET & MOBİL (375px Uyumlu)
    ========================================= */
-@media (max-width: 768px) {
-  .container {
-    padding: 0 20px;
+@media (max-width: 900px) {
+  .hero {
+    padding: 64px 24px 56px;
   }
 
+  .hero-top {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .hero-collage {
+    display: none; /* Mobilde kalabalığı önlemek için gizlenir */
+  }
+
+  .hero-date-group {
+    padding-top: 12px;
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .hero-visual-row {
+    grid-template-columns: 1fr;
+    margin-top: 24px;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 480px) {
   .site-header {
     padding: 14px 16px;
   }
@@ -184,7 +330,47 @@ a {
     padding: 5px 12px;
   }
 
-  .section-skeleton {
-    padding: 64px 0;
+  .hero {
+    padding: 68px 18px 44px;
+  }
+
+  .hero-top {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .hero-title {
+    font-size: 2.25rem;
+  }
+
+  .hero-date-group {
+    padding-top: 4px;
+    align-items: flex-start;
+    text-align: left;
+    gap: 10px;
+  }
+
+  .hero-visual-row {
+    margin-top: 20px;
+  }
+
+  .hero-main-photo-wrapper {
+    aspect-ratio: 4 / 3;
+  }
+
+  .hero-curve-mask {
+    height: 18%;
+  }
+
+  .hero-side-note {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-top: 8px;
+  }
+
+  .side-caption {
+    margin-top: 0;
+    text-align: right;
   }
 }

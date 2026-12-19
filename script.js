@@ -1,13 +1,12 @@
-// v0.1 - Temel Kurulum ve Yumuşak Kaydırma
+// v0.2 - Hero ve Karşılama Bölümü Etkileşimleri
 document.addEventListener('DOMContentLoaded', () => {
-  console.log('Wedding Invitation v0.1 initialized.');
+  // Yumuşak kaydırma (Smooth scroll)
+  const anchorLinks = document.querySelectorAll('a[href^="#"]');
 
-  const navLinks = document.querySelectorAll('a[href^="#"]');
-
-  navLinks.forEach((link) => {
+  anchorLinks.forEach((link) => {
     link.addEventListener('click', (e) => {
       const targetId = link.getAttribute('href');
-      if (!targetId || targetId === '#') return;
+      if (targetId === '#' || targetId === '#top') return;
 
       const targetEl = document.querySelector(targetId);
       if (targetEl) {
