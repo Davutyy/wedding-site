@@ -3,106 +3,131 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wedding Invitation | Kenji &amp; Hana</title>
-  <!-- Google Fonts: Editorial Sans + Serif + Handwritten Script -->
+  <title>Wedding Invitation | Yuri &amp; Tomoro</title>
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=La+Belle+Aurore&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=La+Belle+Aurore&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Üst Navigasyon -->
-  <header class="site-header">
+  <!-- Üst Navigasyon (Birebir v1.1) -->
+  <header class="site-header hero-anim anim-delay-1">
     <nav class="top-nav" aria-label="Primary Navigation">
-      <a href="#schedule" class="nav-link">Schedule</a>
-      <a href="#place" class="nav-link">Place</a>
-      <a href="#reply" class="nav-btn">Reply</a>
+      <a href="#message" class="nav-link">
+        <span>MESSAGE</span>
+        <span class="nav-arrow" aria-hidden="true">&#8627;</span>
+      </a>
+      <a href="#schedule" class="nav-link">
+        <span>INFORMATION</span>
+        <span class="nav-arrow" aria-hidden="true">&#8627;</span>
+      </a>
+      <a href="#reply" class="nav-btn">
+        <span>YOUR REPLY</span>
+        <span class="nav-arrow" aria-hidden="true">&#8627;</span>
+      </a>
     </nav>
   </header>
 
   <main>
-    <!-- v0.2: Hero ve Karşılama Bölümü -->
+    <!-- v1.1: Hero ve Karşılama Bölümü (Birebir) -->
     <section class="hero" id="top">
-      <div class="hero-top">
-        <!-- Sol Başlık -->
-        <div class="hero-title-group">
-          <h1 class="hero-title">
-            Wedding<br />Invitation
-          </h1>
-          <p class="hero-subtitle">We are getting married</p>
-        </div>
+      <div class="hero-grid">
+        <!-- SOL VE ORTA ANA SÜTUN -->
+        <div class="hero-main-col">
+          <!-- Üst Metinler (Başlık + Tarih & Mekan) -->
+          <div class="hero-header-row">
+            <div class="hero-title-block hero-anim anim-delay-1">
+              <h1 class="hero-title">
+                Wedding<br />Invitation
+              </h1>
+              <div class="hero-couple-names">
+                <p>Yuri Kunimatsu &amp; Tomoro Sugawara</p>
+                <p>Wedding Ceremony</p>
+              </div>
+            </div>
 
-        <!-- Orta Tarih ve Aşağı Kaydır -->
-        <div class="hero-date-group">
-          <div class="hero-date">
-            <span class="date-main">2023.11.03</span>
-            <span class="date-day">FRI</span>
+            <div class="hero-info-block hero-anim anim-delay-2">
+              <div class="hero-date-line">
+                <span class="date-num">2026.11.29</span>
+                <span class="date-day">(Sun)</span>
+              </div>
+              <div class="hero-divider"></div>
+              <p class="hero-theme-note">"Ii-fuku-nohi" &amp; "Ii-niku-nohi"</p>
+              <div class="hero-divider"></div>
+              <div class="hero-venue-line">
+                <a href="#place" class="venue-handle">@recipe</a>
+                <span class="venue-desc">mixture<br />restaurant</span>
+              </div>
+            </div>
           </div>
-          <a href="#message" class="see-more-link">
-            <span>See more</span>
-            <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-              <path d="M2 4L6 8L10 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-        </div>
 
-        <!-- Sağ Üst İkili Fotoğraf Kolajı -->
-        <div class="hero-collage">
-          <div class="collage-main">
-            <img
-              src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80"
-              alt="Couple portrait"
-            />
+          <!-- Alt Ana Fotoğraf + Kavisli Kesim + Dikey Yazı -->
+          <div class="hero-photo-row hero-anim anim-delay-3">
+            <div class="hero-main-photo-wrapper">
+              <svg
+                class="hero-curve-mask"
+                viewBox="0 0 1000 220"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path d="M0,0 L1000,0 L1000,205 Q420,195 0,0 Z" fill="#f7f7f6" />
+              </svg>
+              <img
+                src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1400&q=80"
+                alt="Couple standing on architectural steps"
+                class="hero-main-photo"
+              />
+            </div>
+
+            <!-- Sağ Kenardaki Dikey "Ceremony Theme" Etiketi -->
+            <div class="hero-vertical-label" aria-hidden="true">
+              <span class="v-line"></span>
+              <span class="v-text">Ceremony Theme</span>
+              <span class="v-line"></span>
+            </div>
           </div>
-          <div class="collage-sub">
-            <img
-              src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=300&q=80"
-              alt="Couple detail"
-            />
+        </div>
+
+        <!-- SAĞ SÜTUN (İkili Fotoğraf Kolajı + Share The Fuku) -->
+        <aside class="hero-side-col">
+          <div class="hero-collage hero-anim anim-delay-4">
+            <div class="collage-main">
+              <img
+                src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80"
+                alt="Couple portrait"
+              />
+            </div>
+            <div class="collage-sub">
+              <img
+                src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=400&q=80"
+                alt="Couple holding hands"
+              />
+            </div>
           </div>
-        </div>
-      </div>
 
-      <!-- Ana Görsel + Kavisli Üst Kesim + Sağ Yan Metin -->
-      <div class="hero-visual-row">
-        <div class="hero-main-photo-wrapper">
-          <svg
-            class="hero-curve-mask"
-            viewBox="0 0 1000 180"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path d="M0,0 L1000,0 L1000,150 Q450,150 0,0 Z" fill="#f5f5f4" />
-          </svg>
-          <img
-            src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1400&q=80"
-            alt="Couple standing in architectural plaza"
-            class="hero-main-photo"
-          />
-        </div>
-
-        <!-- Sağ Yan Editoryal Metin -->
-        <aside class="hero-side-note">
-          <p class="side-heading">
-            Share<br />
-            the<br />
-            <span class="script-accent">Time</span>
-          </p>
-          <p class="side-caption">
-            Thank you for always<br />
-            supporting us.
-          </p>
+          <div class="hero-fuku-block hero-anim anim-delay-5">
+            <div class="fuku-heading">
+              <span class="fuku-sans">Share</span>
+              <span class="fuku-sans">The</span>
+              <span class="fuku-script">Fuku</span>
+            </div>
+            <ul class="fuku-list">
+              <li>Good clothes</li>
+              <li>Good meats</li>
+              <li>Good Fortunes</li>
+            </ul>
+          </div>
         </aside>
       </div>
     </section>
 
-    <!-- v0.3: Message to you (Mesaj ve Çift Fotoğrafı Bölümü) -->
+    <!-- v0.3: Message to you -->
     <section class="message-section" id="message">
       <div class="message-container">
-        <!-- Sol Sütun: Başlık + Kısa Not -->
         <div class="message-left">
           <div class="section-heading">
             <h2 class="heading-sans">Message</h2>
@@ -121,36 +146,30 @@
           </div>
         </div>
 
-        <!-- Sağ Sütun: Beyaz Mektup Kartı + Geometrik Gölge -->
         <div class="message-card-wrapper">
           <div class="message-card-shadow" aria-hidden="true"></div>
           <article class="message-card">
             <p class="letter-salutation">Dear Friends &amp; Family,</p>
-
             <p class="letter-paragraph">
               We hope this message finds you well and in good spirits. As the
               seasons turn and autumn arrives, we are thrilled to announce that
               we will be starting a new chapter of our lives together.
             </p>
-
             <p class="letter-paragraph">
               To express our heartfelt gratitude to everyone who has supported
               us along the way, we would like to invite you to an intimate
               wedding celebration filled with good food, warm conversation, and
               lasting memories.
             </p>
-
             <p class="letter-paragraph">
               We know your schedule may be busy, but it would mean the world to
               us if you could join us on this joyful day.
             </p>
-
-            <p class="letter-signature">With love,<br />Kenji &amp; Hana</p>
+            <p class="letter-signature">With love,<br />Yuri &amp; Tomoro</p>
           </article>
         </div>
       </div>
 
-      <!-- Ortalanmış Geniş Çift Fotoğrafı -->
       <div class="message-photo-wrapper">
         <img
           src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=80"
@@ -160,23 +179,22 @@
       </div>
     </section>
 
-    <!-- v0.4: Share the Time (Editoryal Konsept Bölümü) -->
+    <!-- v0.4: Share the Fuku -->
     <section class="share-section" id="share">
       <div class="share-container">
-        <!-- Sol Başlık -->
         <div class="share-left">
           <h2 class="share-title">
             Share<br />
-            the<br />
-            <span class="share-title-script">Time</span>
+            The<br />
+            <span class="share-title-script">Fuku</span>
           </h2>
           <p class="share-subcaption">
-            Concept &amp; Theme<br />
-            2023.11.03
+            Good clothes<br />
+            Good meats<br />
+            Good Fortunes
           </p>
         </div>
 
-        <!-- Orta + Sağ: Açılı Sanat Kartı ve Açık Gri Metin Bloğu -->
         <div class="share-feature-box">
           <div class="share-art-wrapper">
             <img
@@ -206,7 +224,7 @@
       </div>
     </section>
 
-    <!-- v0.5: Bride and Groom (Gelin ve Damat Tanıtım Bölümü) -->
+    <!-- v0.5: Bride and Groom -->
     <section class="profile-section" id="profile">
       <div class="profile-marquee" aria-hidden="true">
         <div class="marquee-track">
@@ -218,7 +236,6 @@
       </div>
 
       <div class="profile-container">
-        <!-- 1. Blok: Gelin -->
         <article class="profile-row profile-bride">
           <div class="profile-collage collage-bride">
             <div class="collage-beam beam-left" aria-hidden="true"></div>
@@ -250,7 +267,7 @@
 
           <div class="profile-info">
             <div class="profile-name-row">
-              <h3 class="profile-name">Hana</h3>
+              <h3 class="profile-name">Yuri</h3>
               <span class="profile-role">BRIDE</span>
             </div>
             <p class="profile-bio">
@@ -263,11 +280,10 @@
           </div>
         </article>
 
-        <!-- 2. Blok: Damat -->
         <article class="profile-row profile-groom">
           <div class="profile-info">
             <div class="profile-name-row">
-              <h3 class="profile-name">Kenji</h3>
+              <h3 class="profile-name">Tomoro</h3>
               <span class="profile-role">GROOM</span>
             </div>
             <p class="profile-bio">
@@ -310,14 +326,13 @@
       </div>
     </section>
 
-    <!-- v0.6: Schedule & Place (Koyu Zemin Program ve Mekan Bölümü) -->
+    <!-- v0.6: Schedule & Place -->
     <section class="dark-info-section" id="schedule">
       <div class="dark-info-card">
         <div class="dark-dots-row" aria-hidden="true">
           <span></span><span></span><span></span><span></span><span></span>
         </div>
 
-        <!-- Schedule Bloğu -->
         <div class="schedule-block">
           <h2 class="dark-heading">Schedule</h2>
 
@@ -325,7 +340,7 @@
             <div class="schedule-item">
               <span class="schedule-label">Date</span>
               <span class="schedule-value schedule-date">
-                2023.11.03 <small>FRI</small>
+                2026.11.29 <small>SUN</small>
               </span>
             </div>
             <div class="schedule-item">
@@ -339,11 +354,10 @@
           </div>
         </div>
 
-        <!-- Place Bloğu -->
         <div class="place-block" id="place">
           <div class="place-header">
             <h2 class="dark-heading">Place</h2>
-            <span class="place-sub">THE GARDEN HOUSE AOYAMA</span>
+            <span class="place-sub">@recipe mixture restaurant</span>
           </div>
 
           <div class="place-gallery">
@@ -413,7 +427,7 @@
         preserveAspectRatio="none"
         aria-hidden="true"
       >
-        <path d="M0,20 Q680,10 1440,150 L1440,160 L0,160 Z" fill="#f5f5f4" />
+        <path d="M0,20 Q680,10 1440,150 L1440,160 L0,160 Z" fill="#f7f7f6" />
       </svg>
     </div>
 
@@ -424,16 +438,14 @@
           <h2 class="reply-title">Reply</h2>
           <p class="reply-subtitle">RSVP / ATTENDANCE</p>
           <p class="reply-lead">
-            Kindly reply by <strong>October 15, 2023</strong> so we can prepare
+            Kindly reply by <strong>October 29, 2026</strong> so we can prepare
             a warm seat for you.
           </p>
         </div>
 
         <form id="rsvp-form" class="rsvp-form" novalidate>
-          <!-- Grup 1: Katılım Durumu -->
           <div class="form-group-block">
             <h3 class="form-block-title">Attendance</h3>
-
             <div class="form-row">
               <span class="form-label">Status <span class="req">*</span></span>
               <div class="choice-group">
@@ -447,7 +459,6 @@
                 </label>
               </div>
             </div>
-
             <div class="form-row">
               <span class="form-label">Events</span>
               <div class="choice-group">
@@ -463,10 +474,8 @@
             </div>
           </div>
 
-          <!-- Grup 2: Alerji ve Diyet Notları -->
           <div class="form-group-block">
             <h3 class="form-block-title">Dietary &amp; Notes</h3>
-
             <div class="form-row">
               <label for="allergies" class="form-label">Food Allergies</label>
               <div class="input-col">
@@ -480,7 +489,6 @@
                 <span class="field-hint">Leave blank if none.</span>
               </div>
             </div>
-
             <div class="form-row">
               <span class="form-label">Transportation</span>
               <div class="choice-group">
@@ -496,64 +504,26 @@
             </div>
           </div>
 
-          <!-- Grup 3: Misafir Bilgileri -->
           <div class="form-group-block">
             <h3 class="form-block-title">Guest Information</h3>
-
             <div class="form-row">
               <label for="last-name" class="form-label">Name <span class="req">*</span></label>
               <div class="input-split">
-                <input
-                  type="text"
-                  id="last-name"
-                  name="lastName"
-                  class="form-input"
-                  placeholder="Last Name"
-                  required
-                />
-                <input
-                  type="text"
-                  id="first-name"
-                  name="firstName"
-                  class="form-input"
-                  placeholder="First Name"
-                  required
-                />
+                <input type="text" id="last-name" name="lastName" class="form-input" placeholder="Last Name" required />
+                <input type="text" id="first-name" name="firstName" class="form-input" placeholder="First Name" required />
               </div>
             </div>
-
             <div class="form-row">
               <label for="kana-last" class="form-label">Reading / Phonetic</label>
               <div class="input-split">
-                <input
-                  type="text"
-                  id="kana-last"
-                  name="kanaLast"
-                  class="form-input"
-                  placeholder="Last (Optional)"
-                />
-                <input
-                  type="text"
-                  id="kana-first"
-                  name="kanaFirst"
-                  class="form-input"
-                  placeholder="First (Optional)"
-                />
+                <input type="text" id="kana-last" name="kanaLast" class="form-input" placeholder="Last (Optional)" />
+                <input type="text" id="kana-first" name="kanaFirst" class="form-input" placeholder="First (Optional)" />
               </div>
             </div>
-
             <div class="form-row">
               <label for="email" class="form-label">Email <span class="req">*</span></label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                class="form-input"
-                placeholder="example@email.com"
-                required
-              />
+              <input type="email" id="email" name="email" class="form-input" placeholder="example@email.com" required />
             </div>
-
             <div class="form-row">
               <span class="form-label">Guest Side</span>
               <div class="segment-group">
@@ -571,59 +541,27 @@
                 </label>
               </div>
             </div>
-
             <div class="form-row">
               <label for="postal" class="form-label">Postal Code</label>
-              <input
-                type="text"
-                id="postal"
-                name="postal"
-                class="form-input"
-                placeholder="107-0062"
-              />
+              <input type="text" id="postal" name="postal" class="form-input" placeholder="107-0062" />
             </div>
-
             <div class="form-row">
               <label for="address" class="form-label">Address</label>
-              <input
-                type="text"
-                id="address"
-                name="address"
-                class="form-input"
-                placeholder="City, Street, Building"
-              />
+              <input type="text" id="address" name="address" class="form-input" placeholder="City, Street, Building" />
             </div>
-
             <div class="form-row">
               <label for="phone" class="form-label">Phone</label>
-              <input
-                type="tel"
-                id="phone"
-                name="phone"
-                class="form-input"
-                placeholder="090-1234-5678"
-              />
+              <input type="tel" id="phone" name="phone" class="form-input" placeholder="090-1234-5678" />
             </div>
-
             <div class="form-row">
               <label for="guest-message" class="form-label">Message</label>
-              <textarea
-                id="guest-message"
-                name="guestMessage"
-                rows="4"
-                class="form-textarea"
-                placeholder="Write a note for Kenji &amp; Hana..."
-              ></textarea>
+              <textarea id="guest-message" name="guestMessage" rows="4" class="form-textarea" placeholder="Write a note for Yuri &amp; Tomoro..."></textarea>
             </div>
           </div>
 
-          <!-- Gönder Butonu ve Durum Mesajı -->
           <div class="form-submit-wrap">
             <button type="submit" class="submit-btn">Send Reply</button>
-            <p class="submit-note">
-              Your personal information will be used solely for wedding
-              preparations.
-            </p>
+            <p class="submit-note">Your personal information will be used solely for wedding preparations.</p>
             <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
           </div>
         </form>
@@ -631,7 +569,6 @@
     </section>
   </main>
 
-  <!-- v1.0: Geniş Kapanış Fotoğrafı ve Alt Bilgi -->
   <footer class="site-footer">
     <div class="footer-photo-wrapper">
       <img
@@ -641,7 +578,7 @@
       />
     </div>
     <div class="footer-bar">
-      <p class="footer-copy">&copy; 2023 Wedding Invitation &mdash; Kenji &amp; Hana</p>
+      <p class="footer-copy">&copy; 2026 Wedding Invitation &mdash; Yuri &amp; Tomoro</p>
       <a href="#top" class="back-to-top">Back to Top &uarr;</a>
     </div>
   </footer>

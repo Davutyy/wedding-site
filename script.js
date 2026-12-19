@@ -1,4 +1,4 @@
-// v1.0 - Smooth Scroll, Scroll Reveal ve RSVP Form Doğrulama
+// v1.1 - Smooth Scroll, Scroll Reveal ve RSVP Form Doğrulama
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Yumuşak Kaydırma (Smooth Scroll)
   const anchorLinks = document.querySelectorAll('a[href^="#"]');
@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 2. Hafif Kaydırma Görünürlük Efekti (IntersectionObserver)
+  // 2. Aşağı Kaydırdıkça Görünme Efekti (IntersectionObserver)
   const revealTargets = document.querySelectorAll(
     '.message-container, .message-photo-wrapper, .share-container, .profile-row, .dark-info-card, .reply-container'
   );
@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. RSVP Form Doğrulama ve Gönderim Geri Bildirimi
+  // 3. RSVP Form Doğrulama
   const rsvpForm = document.getElementById('rsvp-form');
   const feedbackEl = document.getElementById('form-feedback');
 
@@ -51,7 +51,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const lastName = rsvpForm.querySelector('#last-name').value.trim();
       const firstName = rsvpForm.querySelector('#first-name').value.trim();
       const email = rsvpForm.querySelector('#email').value.trim();
-      const attendance = rsvpForm.querySelector('input[name="attendance"]:checked')?.value || 'Attend';
+      const attendance =
+        rsvpForm.querySelector('input[name="attendance"]:checked')?.value || 'Attend';
 
       feedbackEl.className = 'form-feedback';
 
