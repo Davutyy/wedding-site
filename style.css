@@ -3,8 +3,8 @@
    ========================================= */
 :root {
   --bg-page: #f7f7f6;
-  --bg-card: #ffffff;
-  --bg-shadow: #e9e9e7;
+  --bg-card: #fafafa;
+  --bg-shadow: #ebebea;
   --bg-panel: #ececea;
   --bg-input: #e9e9e6;
   --text-primary: #333333;
@@ -20,6 +20,7 @@
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-script: 'La Belle Aurore', cursive;
+  --font-jp: 'Noto Serif JP', serif;
 
   --container-max: 1360px;
 }
@@ -91,7 +92,25 @@ textarea {
 .anim-delay-5 { animation-delay: 0.9s; }
 
 /* =========================================
-   HEADER / TOP NAVIGATION (v1.1 Birebir)
+   SAĞA DOĞRU YÜKLENME ANİMASYONU (v1.2)
+   ========================================= */
+.reveal-right {
+  opacity: 0;
+  transform: translateX(-32px);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-right.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.15s; }
+.reveal-delay-2 { transition-delay: 0.3s; }
+
+/* =========================================
+   HEADER / TOP NAVIGATION (v1.1)
    ========================================= */
 .site-header {
   position: fixed;
@@ -151,7 +170,7 @@ textarea {
 }
 
 /* =========================================
-   HERO SECTION (v1.1 Birebir)
+   HERO SECTION (v1.1)
    ========================================= */
 .hero {
   position: relative;
@@ -172,7 +191,6 @@ textarea {
   flex-direction: column;
 }
 
-/* Üst Metin Satırı: Sol Başlık + Orta Tarih/Mekan */
 .hero-header-row {
   display: grid;
   grid-template-columns: 1.05fr 1fr;
@@ -201,7 +219,6 @@ textarea {
   color: var(--text-secondary);
 }
 
-/* Orta Tarih & @recipe Bloğu */
 .hero-info-block {
   padding-bottom: 4px;
   max-width: 390px;
@@ -269,7 +286,6 @@ textarea {
   color: var(--text-secondary);
 }
 
-/* Alt Ana Fotoğraf + Dikey Yazı */
 .hero-photo-row {
   display: flex;
   align-items: stretch;
@@ -304,7 +320,6 @@ textarea {
   object-position: center 45%;
 }
 
-/* Sağ Kenardaki Dikey "Ceremony Theme" */
 .hero-vertical-label {
   display: flex;
   flex-direction: column;
@@ -328,7 +343,6 @@ textarea {
   padding: 12px 0;
 }
 
-/* SAĞ SÜTUN: İkili Kolaj + Share The Fuku */
 .hero-side-col {
   padding-top: 34px;
   display: flex;
@@ -412,113 +426,122 @@ textarea {
 }
 
 /* =========================================
-   MESSAGE TO YOU SECTION (v0.3)
+   MESSAGE FOR YOU SECTION (v1.2 Birebir)
    ========================================= */
 .message-section {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 64px 40px 96px;
+  width: 100%;
+  padding: 88px 0 96px;
 }
 
-.message-container {
+.message-arch-grid {
   display: grid;
-  grid-template-columns: 1fr 1.45fr;
-  gap: 64px;
-  align-items: start;
+  grid-template-columns: 35% 11% 54%;
+  width: 100%;
+  min-height: 760px;
+  align-items: stretch;
 }
 
-.message-left {
+/* Sol Sütun */
+.message-left-col {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding-top: 16px;
-  gap: 72px;
 }
 
-.heading-sans {
+.message-title-area {
+  padding: 56px 24px 64px 18%;
+}
+
+.msg-heading-sans {
   font-family: var(--font-sans);
-  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
-  font-weight: 400;
-  letter-spacing: 0.02em;
+  font-size: clamp(2.4rem, 3.8vw, 3.6rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
   color: var(--text-primary);
-  line-height: 1.2;
 }
 
-.heading-script {
-  font-family: var(--font-script);
-  font-size: clamp(1.6rem, 2.5vw, 2.1rem);
-  color: var(--text-secondary);
+.msg-heading-italic {
   display: inline-block;
-  margin-left: 56px;
-  margin-top: -6px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 4.2vw, 3.9rem);
+  line-height: 1.05;
+  color: var(--text-primary);
+  margin-left: 72px;
+  margin-top: 4px;
 }
 
-.message-side-text {
-  max-width: 260px;
+.message-en-box {
+  flex: 1;
+  background-color: #f9f9f8;
+  border-top: 1px solid #efefe9;
+  padding: 120px 10% 64px 18%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.message-en-box p {
   font-size: 11px;
-  line-height: 1.9;
-  letter-spacing: 0.04em;
+  line-height: 1.85;
+  letter-spacing: 0.02em;
   color: var(--text-secondary);
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+  max-width: 340px;
 }
 
-.message-card-wrapper {
+/* Orta 3D Eğimli Mimari Duvar */
+.message-fold-wall {
   position: relative;
-  padding-left: 48px;
-}
-
-.message-card-shadow {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 72px;
-  height: 100%;
   background-color: var(--bg-shadow);
-  clip-path: polygon(0 48px, 100% 0, 100% 100%, 0 100%);
-  z-index: 1;
+  /* Sağ üstten sol ortaya doğru inen perspektif duvar kesimi */
+  clip-path: polygon(0 280px, 100% 64px, 100% 100%, 0 100%);
 }
 
-.message-card {
-  position: relative;
-  z-index: 2;
+/* Sağ Sütun: Beyaz Japonca Davet Mektubu */
+.message-jp-card {
   background-color: var(--bg-card);
-  padding: 56px 52px 48px;
+  margin-top: 64px;
+  padding: 120px 12% 84px 18%;
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  justify-content: center;
 }
 
-.letter-salutation {
-  font-size: 12px;
+.jp-letter-inner {
+  max-width: 460px;
+  font-family: var(--font-jp);
+  color: var(--text-primary);
+}
+
+.jp-salutation {
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  margin-bottom: 36px;
+}
+
+.jp-paragraph {
+  font-size: 13.5px;
+  line-height: 2.5;
   letter-spacing: 0.08em;
-  color: var(--text-primary);
-  margin-bottom: 4px;
+  margin-bottom: 34px;
+  color: #3a3a3a;
 }
 
-.letter-paragraph {
-  font-size: 12.5px;
-  line-height: 2;
-  letter-spacing: 0.03em;
-  color: var(--text-secondary);
-}
-
-.letter-signature {
-  margin-top: 12px;
+.jp-closing {
   text-align: right;
-  font-size: 12px;
-  line-height: 1.7;
-  letter-spacing: 0.06em;
-  color: var(--text-primary);
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  margin-top: 24px;
 }
 
+/* Alt Ortalanmış Geniş Çift Fotoğrafı */
 .message-photo-wrapper {
   max-width: 820px;
-  margin: 72px auto 0;
+  margin: 88px auto 0;
+  padding: 0 24px;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background-color: #dcdcdc;
 }
 
 .message-photo {
@@ -1078,6 +1101,16 @@ textarea {
   }
   .hero-collage { width: 260px; height: 320px; }
   .hero-fuku-block { margin-top: 0; padding-left: 0; }
+
+  .message-arch-grid {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .message-fold-wall { display: none; }
+  .message-title-area { padding: 36px 24px 28px; }
+  .message-en-box { padding: 32px 24px; }
+  .message-en-box p { max-width: 100%; }
+  .message-jp-card { margin-top: 0; padding: 48px 24px; }
 }
 
 @media (max-width: 900px) {
@@ -1086,15 +1119,6 @@ textarea {
   .hero-couple-names { text-align: left; margin-top: 10px; }
   .hero-photo-row { margin-top: 20px; }
   .hero-vertical-label { display: none; }
-
-  .message-section { padding: 48px 24px 72px; }
-  .message-container { grid-template-columns: 1fr; gap: 36px; }
-  .message-left { gap: 24px; padding-top: 0; }
-  .message-side-text { max-width: 100%; }
-  .message-card-wrapper { padding-left: 20px; }
-  .message-card-shadow { width: 32px; }
-  .message-card { padding: 36px 28px; }
-  .message-photo-wrapper { margin-top: 48px; }
 
   .share-section { padding: 32px 24px 72px; }
   .share-container { grid-template-columns: 1fr; gap: 32px; }
@@ -1127,12 +1151,13 @@ textarea {
   .hero-side-col { flex-direction: column; align-items: flex-start; }
   .hero-collage { width: 100%; max-width: 260px; height: 300px; }
 
-  .message-section { padding: 40px 18px 56px; }
-  .heading-script { margin-left: 36px; }
-  .message-card-wrapper { padding-left: 12px; }
-  .message-card-shadow { width: 20px; clip-path: polygon(0 24px, 100% 0, 100% 100%, 0 100%); }
-  .message-card { padding: 28px 20px; gap: 16px; }
-  .message-photo-wrapper { margin-top: 36px; aspect-ratio: 4 / 3; }
+  .message-section { padding: 40px 0 56px; }
+  .message-title-area { padding: 24px 18px; }
+  .msg-heading-italic { margin-left: 40px; }
+  .message-en-box { padding: 24px 18px; }
+  .message-jp-card { padding: 36px 18px; }
+  .jp-paragraph { font-size: 12.5px; line-height: 2.2; }
+  .message-photo-wrapper { margin-top: 40px; padding: 0 18px; aspect-ratio: 4 / 3; }
 
   .share-section { padding: 24px 18px 56px; }
   .share-feature-box { grid-template-columns: 1fr; }

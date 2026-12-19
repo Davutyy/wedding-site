@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Wedding Invitation | Yuri &amp; Tomoro</title>
-  <!-- Google Fonts -->
+  <!-- Google Fonts: Sans, Serif, Script ve Japonca Mincho -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=La+Belle+Aurore&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=La+Belle+Aurore&family=Noto+Serif+JP:wght@300;400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Üst Navigasyon (Birebir v1.1) -->
+  <!-- Üst Navigasyon (v1.1) -->
   <header class="site-header hero-anim anim-delay-1">
     <nav class="top-nav" aria-label="Primary Navigation">
       <a href="#message" class="nav-link">
@@ -33,12 +33,10 @@
   </header>
 
   <main>
-    <!-- v1.1: Hero ve Karşılama Bölümü (Birebir) -->
+    <!-- v1.1: Hero ve Karşılama Bölümü -->
     <section class="hero" id="top">
       <div class="hero-grid">
-        <!-- SOL VE ORTA ANA SÜTUN -->
         <div class="hero-main-col">
-          <!-- Üst Metinler (Başlık + Tarih & Mekan) -->
           <div class="hero-header-row">
             <div class="hero-title-block hero-anim anim-delay-1">
               <h1 class="hero-title">
@@ -65,7 +63,6 @@
             </div>
           </div>
 
-          <!-- Alt Ana Fotoğraf + Kavisli Kesim + Dikey Yazı -->
           <div class="hero-photo-row hero-anim anim-delay-3">
             <div class="hero-main-photo-wrapper">
               <svg
@@ -83,7 +80,6 @@
               />
             </div>
 
-            <!-- Sağ Kenardaki Dikey "Ceremony Theme" Etiketi -->
             <div class="hero-vertical-label" aria-hidden="true">
               <span class="v-line"></span>
               <span class="v-text">Ceremony Theme</span>
@@ -92,7 +88,6 @@
           </div>
         </div>
 
-        <!-- SAĞ SÜTUN (İkili Fotoğraf Kolajı + Share The Fuku) -->
         <aside class="hero-side-col">
           <div class="hero-collage hero-anim anim-delay-4">
             <div class="collage-main">
@@ -125,51 +120,69 @@
       </div>
     </section>
 
-    <!-- v0.3: Message to you -->
+    <!-- v1.2: Message for you (Birebir Mimari Düzen + Sağa Kayma Animasyonu) -->
     <section class="message-section" id="message">
-      <div class="message-container">
-        <div class="message-left">
-          <div class="section-heading">
-            <h2 class="heading-sans">Message</h2>
-            <span class="heading-script">to you</span>
+      <div class="message-arch-grid">
+        <!-- Sol Sütun: Başlık + İngilizce Metin -->
+        <div class="message-left-col">
+          <div class="message-title-area reveal-right">
+            <h2 class="msg-heading-sans">Message</h2>
+            <span class="msg-heading-italic">for you</span>
           </div>
 
-          <div class="message-side-text">
+          <div class="message-en-box reveal-right reveal-delay-1">
             <p>
-              We are delighted to share this special day with the people who
-              mean the most to us.
+              We hope this message finds you well. We are delighted to share
+              that we are getting married.
             </p>
             <p>
-              Your presence, warmth, and kind wishes have guided us to this
-              moment, and we cannot wait to celebrate together.
+              We wished to exchange our vows in the presence of those who have
+              guided and supported us &mdash; and who we hope will continue to
+              do so for years to come. With that wish in mind, we have chosen to
+              hold a civil ceremony, with our guests as our witnesses.
+            </p>
+            <p>
+              Following the ceremony, we would be honored to have you join us
+              for a small celebration. We know you are busy, and we are grateful
+              for your time. It would mean a great deal to us if you could be
+              there.
             </p>
           </div>
         </div>
 
-        <div class="message-card-wrapper">
-          <div class="message-card-shadow" aria-hidden="true"></div>
-          <article class="message-card">
-            <p class="letter-salutation">Dear Friends &amp; Family,</p>
-            <p class="letter-paragraph">
-              We hope this message finds you well and in good spirits. As the
-              seasons turn and autumn arrives, we are thrilled to announce that
-              we will be starting a new chapter of our lives together.
+        <!-- Orta 3D Eğimli Mimari Duvar Gölgesi -->
+        <div class="message-fold-wall" aria-hidden="true"></div>
+
+        <!-- Sağ Sütun: Beyaz Japonca Davet Mektubu -->
+        <div class="message-jp-card reveal-right reveal-delay-2">
+          <div class="jp-letter-inner">
+            <p class="jp-salutation">謹啓</p>
+
+            <p class="jp-paragraph">
+              お健やかにお過ごしのこととお慶び申し上げます<br />
+              この度 私たちは結婚式を挙げることになりました
             </p>
-            <p class="letter-paragraph">
-              To express our heartfelt gratitude to everyone who has supported
-              us along the way, we would like to invite you to an intimate
-              wedding celebration filled with good food, warm conversation, and
-              lasting memories.
+
+            <p class="jp-paragraph">
+              これからも末永くご指導賜ります皆様の前で<br />
+              ふたりの誓いをたてることが私たちにふさわしい形と思い<br />
+              人前結婚式を行いたいと思います<br />
+              どうぞ私たちの思いをご理解いただき<br />
+              証人としてご列席賜りますようお願い申し上げます
             </p>
-            <p class="letter-paragraph">
-              We know your schedule may be busy, but it would mean the world to
-              us if you could join us on this joyful day.
+
+            <p class="jp-paragraph">
+              当日は挙式と併せ心ばかりの宴の席をご用意しています<br />
+              ご多用中 大変恐縮ではございますが<br />
+              ぜひご出席いただけますと幸いです
             </p>
-            <p class="letter-signature">With love,<br />Yuri &amp; Tomoro</p>
-          </article>
+
+            <p class="jp-closing">謹白</p>
+          </div>
         </div>
       </div>
 
+      <!-- Ortalanmış Geniş Çift Fotoğrafı -->
       <div class="message-photo-wrapper">
         <img
           src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=80"

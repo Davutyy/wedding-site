@@ -1,4 +1,4 @@
-// v1.1 - Smooth Scroll, Scroll Reveal ve RSVP Form Doğrulama
+// v1.2 - Smooth Scroll, Sağa Kayma (reveal-right) & Scroll Reveal, RSVP Form
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Yumuşak Kaydırma (Smooth Scroll)
   const anchorLinks = document.querySelectorAll('a[href^="#"]');
@@ -16,11 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 2. Aşağı Kaydırdıkça Görünme Efekti (IntersectionObserver)
-  const revealTargets = document.querySelectorAll(
-    '.message-container, .message-photo-wrapper, .share-container, .profile-row, .dark-info-card, .reply-container'
-  );
-
+  // 2. Kaydırma Animasyonları (Sağa doğru yüklenme + Yukarı doğru görünme)
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
       (entries, obs) => {
@@ -31,9 +27,18 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.12 }
     );
 
+    // Sağa doğru kayarak yüklenen öğeler (Message for you)
+    document.querySelectorAll('.reveal-right').forEach((el) => {
+      observer.observe(el);
+    });
+
+    // Diğer bölümler için hafif yukarı görünme
+    const revealTargets = document.querySelectorAll(
+      '.message-photo-wrapper, .share-container, .profile-row, .dark-info-card, .reply-container'
+    );
     revealTargets.forEach((el) => {
       el.classList.add('reveal');
       observer.observe(el);
